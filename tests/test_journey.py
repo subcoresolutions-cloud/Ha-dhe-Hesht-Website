@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         fid=feat[0]; pg.click(f'#featuredList .item[data-id="{fid}"] [data-act=add]')
         check(f'{label}: adding from homepage updates cart badge', pg.inner_text('#cartCount')=='1')
         # --- category tile -> menu filter ---
-        pg.click('#catTiles .tile >> nth=1'); pg.wait_for_timeout(300); n=pg.locator('#menuList .item').count(); check(f'{label}: category tile filters menu', n==18, n)
+        pg.click('#catTiles .tile >> nth=1'); pg.wait_for_timeout(300); n=pg.locator('#menuList .item').count(); check(f'{label}: category tile filters menu', n==COUNTS[1], n)
         pg.click('#tabs .tab >> nth=0')
         # --- pick: pizza (again, qty 2), sandwich, soft drink, beer ---
         pz=[i for i in P if i.startswith('p-') and P[i]['price']][1]; sw=[i for i in P if i.startswith('s-') and P[i]['price']][2]; dr=[i for i in P if P[i]['category']=='soft_drink' and P[i]['price']][3]; bj=[i for i in P if P[i]['category']=='beer' and P[i]['price']][1]

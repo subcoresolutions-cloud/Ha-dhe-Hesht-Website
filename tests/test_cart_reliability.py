@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     check('4 empty cart: friendly message, no totals, no checkout button', 'bosh' in T(pg,'#drawerBody') and pg.locator('#toStep2').count()==0 and pg.is_hidden('#mobileCart'))
     # ---- 1. one pizza
     pg.click('#goMenu'); add(pg,'p-margherita'); openCart(pg)
-    check('1 one pizza: line shows unit, qty, line total', all(x in T(pg,'#drawerBody') for x in ['500 ALL','× 1']) and money(500) in T(pg,'#drawerFoot'))
+    check('1 one pizza: line shows unit, qty, line total', all(x in T(pg,'#drawerBody') for x in [money(price('p-margherita')),'× 1']) and money(price('p-margherita')) in T(pg,'#drawerFoot'))
     # ---- 2. several pizzas + drinks
     pg.click('#continueShop')
     for i,q in {'p-pizza-italy':2,'p-calzone':1,'d-coca-cola':2,'d-red-bull':1}.items(): add(pg,i,q-1)
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
         ctx,pg,errs=mk(b,init=f"localStorage.setItem('hdh_cart_v1',{json.dumps(v)});localStorage.setItem('hdh_customer_v1','[1,2]')"); ready(pg)
         n=int(pg.inner_text('#cartCount'))
         if k=='mixed':
-            check('storage mixed: valid lines merged (3+2 pizzas), junk dropped, client "price" ignored', n==5 and money(500*5) in T(pg,'#mobileCartTotal'), (n,T(pg,'#mobileCartTotal')))
+            check('storage mixed: valid lines merged (3+2 pizzas), junk dropped, client "price" ignored', n==5 and money(price('p-margherita')*5) in T(pg,'#mobileCartTotal'), (n,T(pg,'#mobileCartTotal')))
         else: check(f'storage {k}: menu still renders, cart empty', n==0 and pg.locator('#menuList .item').count()==N)
         check(f'storage {k}: no uncaught errors', not [e for e in errs if 'Failed to load' not in e], errs[:2]); ctx.close()
     # ---- unavailable product saved in cart

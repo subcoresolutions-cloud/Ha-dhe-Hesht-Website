@@ -4,7 +4,7 @@
 import os,re,sys,json,subprocess,tempfile,threading,http.server,mimetypes,urllib.parse,shutil
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, money
 from playwright.sync_api import sync_playwright
 REPO='Ha-dhe-Hesht-Website'; PFX='/'+REPO+'/'; res=[]
 def check(n,ok,i=''):
@@ -67,11 +67,11 @@ with sync_playwright() as pw:
     pg.click('main a'); pg.wait_for_selector('#menuList .item'); check('404 page "Go to the menu" opens the real home page', pg.url==URL)
     # cart survives refresh in production + WhatsApp works
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_selector('#menuList .item'); errs.clear()
-    pg.click('.item[data-id=p-pizza-napoli] [data-act=add]'); pg.click('.item[data-id=d-coca-cola] [data-act=add]'); pg.reload(); pg.wait_for_selector('#menuList .item')
+    pg.click('.item[data-id=p-pizza-with-ham] [data-act=add]'); pg.click('.item[data-id=d-coca-cola] [data-act=add]'); pg.reload(); pg.wait_for_selector('#menuList .item')
     check('cart (localStorage) survives refresh at the project URL', pg.inner_text('#cartCount')=='2')
     pg.click('#mobileCartBtn'); pg.click('#toStep2'); pg.fill('#fName','Prod Test'); pg.fill('#fPhone','069 000 0000'); pg.check('input[value=pickup]'); pg.click('#toStep3'); pg.wait_for_selector('#waSend')
     href=pg.get_attribute('#waSend','href'); msg=urllib.parse.unquote(href.split('text=',1)[1])
-    check('production WhatsApp link: number, header, items and total', href.startswith('https://wa.me/355693812566?text=') and msg.startswith('NEW ORDER — HA DHE HESHT') and 'Pizza Napoli × 1' in msg and 'TOTAL: 880 ALL' in msg, msg[:200])
+    check('production WhatsApp link: number, header, items and total', href.startswith('https://wa.me/355693812566?text=') and msg.startswith('NEW ORDER — HA DHE HESHT') and 'Pizza Proshutë × 1' in msg and f"TOTAL: {money(price('p-pizza-with-ham')+price('d-coca-cola'))}" in msg, msg[:200])
     with ctx.expect_page() as np_: pg.click('#waSend')
     check('production click opens wa.me in a new tab', np_.value.url==href)
     check('no console errors during the order flow', not errs, errs[:3])

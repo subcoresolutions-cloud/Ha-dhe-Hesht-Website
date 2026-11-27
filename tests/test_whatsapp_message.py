@@ -11,9 +11,9 @@ NOTE="Ju lutem pa qepë & me shumë djathë 100% — zonja \"Ëmbël\" ç#1+2? S
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':390,'height':844}); pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(BASE); pg.wait_for_selector('#menuList .item')
-    for sel in ['.item[data-id=p-pizza-napoli] [data-act=add]','.item[data-id=d-coca-cola] [data-act=add]','.item[data-id=b-heineken] [data-act=add]']:
+    for sel in ['.item[data-id=p-pizza-with-ham] [data-act=add]','.item[data-id=d-coca-cola] [data-act=add]','.item[data-id=b-heineken] [data-act=add]']:
         pg.click(sel)
-    pg.click('.item[data-id=p-pizza-napoli] [data-act=inc]')
+    pg.click('.item[data-id=p-pizza-with-ham] [data-act=inc]')
     pg.click('#mobileCartBtn'); pg.click('[data-a=note] >> nth=0'); pg.fill('textarea[data-f^=ta-]','Pa ullinj & shtesë djathë, 50% më pak kripë #1')
     pg.click('#toStep2')
     pg.fill('#fName','Ëndrra Çela'); pg.fill('#fPhone','+355 69 111 2233'); pg.check('#fAge')

@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     check('search "heineken" -> b-heineken', search('heineken')==['b-heineken'])
     check('search is case-insensitive', search('HEINEKEN')==['b-heineken'])
     check('search by English name "tuna" finds both tuna items', {'p-tuna-pizza','s-tuna-sandwich'}<=set(search('tuna')))
-    check('search by Albanian ingredient "gorgonzola"', {'p-pizza-eat-shut-up','s-eat-shut-up-sandwich'}<=set(search('gorgonzola')))
+    check('search by Albanian ingredient "gorgonzola"', {'p-pizza-eat-shut-up','s-4-djathrat'}<=set(search('gorgonzola')))
     check('search ignores accents ("kercudha"->mushrooms)', 'p-omonia-pizza' in search('kerpudha') )
     check('search with no match shows 0 cards', search('zzzzqq')==[])
     pg.fill('#search',''); pg.wait_for_timeout(250); check(f'clearing search restores {N}', len(ids())==N)

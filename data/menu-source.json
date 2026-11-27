@@ -1,0 +1,767 @@
+{
+ "note": "The menu as the owner gave it (menu photos of 27 Nov 2026, plus drinks/beer already on the site). tools/check-menu.js checks data/menu.js against this file: same ids, names, prices and categories, in this order.",
+ "items": [
+  {
+   "id": "p-margherita",
+   "category": "pizza",
+   "name": "Pizza Margarita",
+   "price_all": 400
+  },
+  {
+   "id": "p-calzone",
+   "category": "pizza",
+   "name": "Calzone",
+   "price_all": 600
+  },
+  {
+   "id": "p-funghi",
+   "category": "pizza",
+   "name": "Pizza Funghi",
+   "price_all": 550
+  },
+  {
+   "id": "p-tuna-pizza",
+   "category": "pizza",
+   "name": "Pizza Tonno",
+   "price_all": 650
+  },
+  {
+   "id": "p-vegjetariane",
+   "category": "pizza",
+   "name": "Pizza Vegjetariane",
+   "price_all": 600
+  },
+  {
+   "id": "p-omonia-pizza",
+   "category": "pizza",
+   "name": "Pizza Omonia",
+   "price_all": 600
+  },
+  {
+   "id": "p-putaneska",
+   "category": "pizza",
+   "name": "Pizza Putaneska",
+   "price_all": 650
+  },
+  {
+   "id": "p-4-djathrat",
+   "category": "pizza",
+   "name": "Pizza 4 Djathrat",
+   "price_all": 700
+  },
+  {
+   "id": "p-pizza-with-ham",
+   "category": "pizza",
+   "name": "Pizza Proshutë",
+   "price_all": 600
+  },
+  {
+   "id": "p-pizza-italy",
+   "category": "pizza",
+   "name": "Pizza Italia",
+   "price_all": 800
+  },
+  {
+   "id": "p-milanese-pizza",
+   "category": "pizza",
+   "name": "Pizza Milaneze",
+   "price_all": 600
+  },
+  {
+   "id": "p-diavola",
+   "category": "pizza",
+   "name": "Pizza Diavola (Pikante)",
+   "price_all": 650
+  },
+  {
+   "id": "p-special-pizza",
+   "category": "pizza",
+   "name": "Pizza Speciale",
+   "price_all": 700
+  },
+  {
+   "id": "p-capricciosa",
+   "category": "pizza",
+   "name": "Pizza Kapriçoza",
+   "price_all": 700
+  },
+  {
+   "id": "p-4-seasons",
+   "category": "pizza",
+   "name": "Pizza 4 Stinët",
+   "price_all": 700
+  },
+  {
+   "id": "p-pizza-eat-shut-up",
+   "category": "pizza",
+   "name": "Pizza Ha dhe Hesht",
+   "price_all": 700
+  },
+  {
+   "id": "p-pizza-lover",
+   "category": "pizza",
+   "name": "Pizza Dashnorja",
+   "price_all": 750
+  },
+  {
+   "id": "p-gjermane",
+   "category": "pizza",
+   "name": "Pizza Gjermane",
+   "price_all": 800
+  },
+  {
+   "id": "p-mexican-pizza",
+   "category": "pizza",
+   "name": "Pizza Meksikane",
+   "price_all": 650
+  },
+  {
+   "id": "p-stamboll",
+   "category": "pizza",
+   "name": "Pizza Stamboll",
+   "price_all": 750
+  },
+  {
+   "id": "p-hallall",
+   "category": "pizza",
+   "name": "Pizza Hallall",
+   "price_all": 700
+  },
+  {
+   "id": "p-fruta-deti",
+   "category": "pizza",
+   "name": "Pizza me Fruta Deti",
+   "price_all": 1000
+  },
+  {
+   "id": "p-karkaleca",
+   "category": "pizza",
+   "name": "Pizza me Karkaleca",
+   "price_all": 800
+  },
+  {
+   "id": "p-babai-i-shijes",
+   "category": "pizza",
+   "name": "Pizza Babai i Shijes",
+   "price_all": 800
+  },
+  {
+   "id": "p-rambo",
+   "category": "pizza",
+   "name": "Pizza Rambo",
+   "price_all": 750
+  },
+  {
+   "id": "p-terroriste",
+   "category": "pizza",
+   "name": "Pizza Terroriste",
+   "price_all": 900
+  },
+  {
+   "id": "p-ha-dhe-hesht-speciale",
+   "category": "pizza",
+   "name": "Pizza Ha dhe Hesht Speciale",
+   "price_all": 800
+  },
+  {
+   "id": "p-ha-cfare-do",
+   "category": "pizza",
+   "name": "Pizza Ha Çfarë Do",
+   "price_all": 1000
+  },
+  {
+   "id": "p-e-qorrit",
+   "category": "pizza",
+   "name": "Pizza e Qorrit",
+   "price_all": 1000
+  },
+  {
+   "id": "p-e-djallit",
+   "category": "pizza",
+   "name": "Pizza e Djallit",
+   "price_all": 800
+  },
+  {
+   "id": "p-sinjorita",
+   "category": "pizza",
+   "name": "Pizza Sinjorita",
+   "price_all": 750
+  },
+  {
+   "id": "p-1-drras-manget",
+   "category": "pizza",
+   "name": "Pizza 1 Derras Manget",
+   "price_all": 900
+  },
+  {
+   "id": "p-mezokanal",
+   "category": "pizza",
+   "name": "Pizza Mezokanal",
+   "price_all": 1000
+  },
+  {
+   "id": "p-4-djathrat-2",
+   "category": "pizza",
+   "name": "Pizza 4 Djathrat 2",
+   "price_all": 800
+  },
+  {
+   "id": "s-signorita-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Sinjorita",
+   "price_all": 350
+  },
+  {
+   "id": "s-burri-i-pules",
+   "category": "sandwich",
+   "name": "Sanduiçi Burri i Pulës",
+   "price_all": 350
+  },
+  {
+   "id": "s-i-qorrit",
+   "category": "sandwich",
+   "name": "Sanduiçi i Qorrit",
+   "price_all": 300
+  },
+  {
+   "id": "s-kuqua-i-detit",
+   "category": "sandwich",
+   "name": "Sanduiç Kuqua i Detit",
+   "price_all": 400
+  },
+  {
+   "id": "s-terrorist",
+   "category": "sandwich",
+   "name": "Sanduiçi Terrorist",
+   "price_all": 400
+  },
+  {
+   "id": "s-llukanik",
+   "category": "sandwich",
+   "name": "Sanduiç Llukanik",
+   "price_all": 300
+  },
+  {
+   "id": "s-dieta",
+   "category": "sandwich",
+   "name": "Sanduiç Dieta",
+   "price_all": 400
+  },
+  {
+   "id": "s-i-babos",
+   "category": "sandwich",
+   "name": "Sanduiçi i Babos",
+   "price_all": 400
+  },
+  {
+   "id": "s-amerikan",
+   "category": "sandwich",
+   "name": "Sanduiç Amerikan",
+   "price_all": 400
+  },
+  {
+   "id": "s-kosovarit",
+   "category": "sandwich",
+   "name": "Sanduiçi Kosovarit",
+   "price_all": 350
+  },
+  {
+   "id": "s-4-djathrat",
+   "category": "sandwich",
+   "name": "Sanduiç 4 Djathrat",
+   "price_all": 350
+  },
+  {
+   "id": "s-tuna-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Tono",
+   "price_all": 200
+  },
+  {
+   "id": "s-chicken-ham-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Proshutë Pule",
+   "price_all": 200
+  },
+  {
+   "id": "s-spicy-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Pikant",
+   "price_all": 200
+  },
+  {
+   "id": "s-sausage-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç me Salçiçe",
+   "price_all": 250
+  },
+  {
+   "id": "s-milanese-salami-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Milanez",
+   "price_all": 250
+  },
+  {
+   "id": "s-crudo-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Krudo",
+   "price_all": 300
+  },
+  {
+   "id": "s-bacon-pancetta-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Pancetë",
+   "price_all": 250
+  },
+  {
+   "id": "s-eat-shut-up-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç “Ha dhe Hesht”",
+   "price_all": 300
+  },
+  {
+   "id": "s-love-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Dashnorja",
+   "price_all": 300
+  },
+  {
+   "id": "s-german-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiç Gjerman",
+   "price_all": 350
+  },
+  {
+   "id": "s-devil-s-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiçi i Djallit",
+   "price_all": 300
+  },
+  {
+   "id": "s-istanbul-sandwich",
+   "category": "sandwich",
+   "name": "Sanduiçi Stamboll",
+   "price_all": 300
+  },
+  {
+   "id": "s-sandwich-1-drras-mango",
+   "category": "sandwich",
+   "name": "Sanduiç “1 Derras Manget”",
+   "price_all": 350
+  },
+  {
+   "id": "c-krep-cokollate",
+   "category": "crepe_sweet",
+   "name": "Krep çokollatë",
+   "price_all": 100
+  },
+  {
+   "id": "c-krep-nutella",
+   "category": "crepe_sweet",
+   "name": "Krep Nutella",
+   "price_all": 200
+  },
+  {
+   "id": "c-krep-cokollate-e-bardhe",
+   "category": "crepe_sweet",
+   "name": "Krep çokollatë",
+   "price_all": 250
+  },
+  {
+   "id": "c-kinder-bueno-ferrero",
+   "category": "crepe_sweet",
+   "name": "Kinder + Bueno + Ferrero",
+   "price_all": 300
+  },
+  {
+   "id": "c-strawberry",
+   "category": "crepe_sweet",
+   "name": "Strawberry",
+   "price_all": 250
+  },
+  {
+   "id": "c-lotus",
+   "category": "crepe_sweet",
+   "name": "Lotus",
+   "price_all": 280
+  },
+  {
+   "id": "c-oreo",
+   "category": "crepe_sweet",
+   "name": "Oreo",
+   "price_all": 280
+  },
+  {
+   "id": "c-banana-strawberry",
+   "category": "crepe_sweet",
+   "name": "Banana Strawberry",
+   "price_all": 250
+  },
+  {
+   "id": "c-triple-chocolate",
+   "category": "crepe_sweet",
+   "name": "Triple Chocolate",
+   "price_all": 350
+  },
+  {
+   "id": "c-dubai",
+   "category": "crepe_sweet",
+   "name": "Dubai",
+   "price_all": 350
+  },
+  {
+   "id": "c-mix-coco",
+   "category": "crepe_sweet",
+   "name": "Mix Coko",
+   "price_all": 400
+  },
+  {
+   "id": "c-mix-fruta",
+   "category": "crepe_sweet",
+   "name": "Mix Fruta",
+   "price_all": 400
+  },
+  {
+   "id": "c-ha-dhe-hesht-sweet",
+   "category": "crepe_sweet",
+   "name": "“Ha dhe Hesht”",
+   "price_all": 450
+  },
+  {
+   "id": "c-classic",
+   "category": "crepe_savory",
+   "name": "Classic Ham",
+   "price_all": 200
+  },
+  {
+   "id": "c-four-cheese",
+   "category": "crepe_savory",
+   "name": "Four Cheese",
+   "price_all": 300
+  },
+  {
+   "id": "c-diavolo",
+   "category": "crepe_savory",
+   "name": "Diavolo",
+   "price_all": 200
+  },
+  {
+   "id": "c-milanez",
+   "category": "crepe_savory",
+   "name": "Milanez",
+   "price_all": 250
+  },
+  {
+   "id": "c-salsicce",
+   "category": "crepe_savory",
+   "name": "Salçiçe",
+   "price_all": 250
+  },
+  {
+   "id": "c-fshati",
+   "category": "crepe_savory",
+   "name": "Fshati",
+   "price_all": 300
+  },
+  {
+   "id": "c-philadelphia-prosciutto",
+   "category": "crepe_savory",
+   "name": "Filadelfia Proshutë",
+   "price_all": 300
+  },
+  {
+   "id": "c-krudo",
+   "category": "crepe_savory",
+   "name": "Krudo",
+   "price_all": 300
+  },
+  {
+   "id": "c-ha-dhe-hesht-savoury",
+   "category": "crepe_savory",
+   "name": "Ha dhe Hesht",
+   "price_all": 400
+  },
+  {
+   "id": "m-mix-djathrash-2",
+   "category": "platter",
+   "name": "Mix djathrash për 2 persona",
+   "price_all": 800
+  },
+  {
+   "id": "m-mix-djathrash-4",
+   "category": "platter",
+   "name": "Mix djathrash për 4 persona",
+   "price_all": 1400
+  },
+  {
+   "id": "m-mix-proshute-2",
+   "category": "platter",
+   "name": "Mix proshutë & sallam për 2 persona",
+   "price_all": 800
+  },
+  {
+   "id": "m-mix-proshute-4",
+   "category": "platter",
+   "name": "Mix proshutë & sallam për 4 persona",
+   "price_all": 1400
+  },
+  {
+   "id": "m-sallate-jeshile",
+   "category": "platter",
+   "name": "Sallatë jeshile",
+   "price_all": 300
+  },
+  {
+   "id": "m-sallate-mix",
+   "category": "platter",
+   "name": "Sallatë mix",
+   "price_all": 350
+  },
+  {
+   "id": "m-djathe-i-bardhe",
+   "category": "platter",
+   "name": "Djathë i bardhë",
+   "price_all": 250
+  },
+  {
+   "id": "m-djathe-kackavall",
+   "category": "platter",
+   "name": "Djathë kaçkavall",
+   "price_all": 300
+  },
+  {
+   "id": "sm-luleshtrydhe-banane",
+   "category": "smoothie",
+   "name": "Luleshtrydhe + Banane",
+   "price_all": 300
+  },
+  {
+   "id": "sm-mango-molle",
+   "category": "smoothie",
+   "name": "Mango + Mollë",
+   "price_all": 250
+  },
+  {
+   "id": "sm-mango-banane",
+   "category": "smoothie",
+   "name": "Mango + Banane",
+   "price_all": 300
+  },
+  {
+   "id": "sm-kivi-molle-spinaq",
+   "category": "smoothie",
+   "name": "Kivi, Mollë, Spinaq, Lime",
+   "price_all": 300
+  },
+  {
+   "id": "sm-banane-qumesht-mjalte-arra",
+   "category": "smoothie",
+   "name": "Banane, Qumësht, Mjaltë, Arra",
+   "price_all": 300
+  },
+  {
+   "id": "sm-banane-kikirik",
+   "category": "smoothie",
+   "name": "Banane, Gjalpë Kikiriku, Qumësht, Mjaltë",
+   "price_all": 300
+  },
+  {
+   "id": "j-molle",
+   "category": "juice",
+   "name": "Lëng Molle",
+   "price_all": 180
+  },
+  {
+   "id": "j-dardhe",
+   "category": "juice",
+   "name": "Lëng Dardhe",
+   "price_all": 200
+  },
+  {
+   "id": "j-portokalli",
+   "category": "juice",
+   "name": "Lëng Portokalli",
+   "price_all": 180
+  },
+  {
+   "id": "j-kivi",
+   "category": "juice",
+   "name": "Lëng Kivi",
+   "price_all": 180
+  },
+  {
+   "id": "j-ananas",
+   "category": "juice",
+   "name": "Lëng Ananas",
+   "price_all": 250
+  },
+  {
+   "id": "j-molle-karrote",
+   "category": "juice",
+   "name": "Lëng Mollë + Karrotë",
+   "price_all": 200
+  },
+  {
+   "id": "j-mix-frutash",
+   "category": "juice",
+   "name": "Lëng Mix Frutash",
+   "price_all": 350
+  },
+  {
+   "id": "j-sipas-deshires",
+   "category": "juice",
+   "name": "Lëng sipas dëshirës",
+   "price_all": 400
+  },
+  {
+   "id": "d-spring-water",
+   "category": "soft_drink",
+   "name": "Ujë Spring",
+   "price_all": 100
+  },
+  {
+   "id": "d-glina-water",
+   "category": "soft_drink",
+   "name": "Ujë Glina",
+   "price_all": 100
+  },
+  {
+   "id": "d-tonic-water",
+   "category": "soft_drink",
+   "name": "Ujë Tonic",
+   "price_all": 180
+  },
+  {
+   "id": "d-buttermilk",
+   "category": "soft_drink",
+   "name": "Dhallë",
+   "price_all": 100
+  },
+  {
+   "id": "d-fanta-orange",
+   "category": "soft_drink",
+   "name": "Fanta Portokall",
+   "price_all": 180
+  },
+  {
+   "id": "d-fanta-exotic",
+   "category": "soft_drink",
+   "name": "Fanta Exotic",
+   "price_all": 180
+  },
+  {
+   "id": "d-coca-cola",
+   "category": "soft_drink",
+   "name": "Coca-Cola",
+   "price_all": 180
+  },
+  {
+   "id": "d-pepsi-max",
+   "category": "soft_drink",
+   "name": "Pepsi Max",
+   "price_all": 180
+  },
+  {
+   "id": "d-ivi-apricot",
+   "category": "soft_drink",
+   "name": "Ivi Kajsi",
+   "price_all": 180
+  },
+  {
+   "id": "d-ivi-lemon",
+   "category": "soft_drink",
+   "name": "Ivi Limon",
+   "price_all": 180
+  },
+  {
+   "id": "d-lemon-soda",
+   "category": "soft_drink",
+   "name": "Lemon Soda",
+   "price_all": 180
+  },
+  {
+   "id": "d-orange-soda",
+   "category": "soft_drink",
+   "name": "Orange Soda",
+   "price_all": 180
+  },
+  {
+   "id": "d-lipton-lemon",
+   "category": "soft_drink",
+   "name": "Lipton Lemon",
+   "price_all": 180
+  },
+  {
+   "id": "d-bravo-apple",
+   "category": "soft_drink",
+   "name": "Bravo Mollë",
+   "price_all": 180
+  },
+  {
+   "id": "d-bravo-strawberry",
+   "category": "soft_drink",
+   "name": "Bravo Luleshtrydhe",
+   "price_all": 180
+  },
+  {
+   "id": "d-bravo-grape",
+   "category": "soft_drink",
+   "name": "Bravo Rrushi",
+   "price_all": 180
+  },
+  {
+   "id": "d-bravo-peach",
+   "category": "soft_drink",
+   "name": "Bravo Pjeshkë",
+   "price_all": 180
+  },
+  {
+   "id": "d-dragon-energy-drink",
+   "category": "soft_drink",
+   "name": "Dragon energy drink",
+   "price_all": 200
+  },
+  {
+   "id": "d-golden-eagle-energy-drink",
+   "category": "soft_drink",
+   "name": "Golden Eagle energy drink",
+   "price_all": 200
+  },
+  {
+   "id": "d-red-bull",
+   "category": "soft_drink",
+   "name": "Red Bull",
+   "price_all": 300
+  },
+  {
+   "id": "b-korca",
+   "category": "beer",
+   "name": "Korça",
+   "price_all": 200
+  },
+  {
+   "id": "b-moretti",
+   "category": "beer",
+   "name": "Moretti",
+   "price_all": 250
+  },
+  {
+   "id": "b-heineken",
+   "category": "beer",
+   "name": "Heineken",
+   "price_all": 250
+  },
+  {
+   "id": "b-elbar",
+   "category": "beer",
+   "name": "Elbar Can",
+   "price_all": 180
+  },
+  {
+   "id": "b-amstel",
+   "category": "beer",
+   "name": "Amstel",
+   "price_all": 250
+  }
+ ]
+}

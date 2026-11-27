@@ -410,3 +410,7 @@ dialog::backdrop{background:rgba(20,16,12,.62)}
 
 /* The pizza logo is a badge, not a photo: show it whole instead of cropping */
 .media img[src*="pizza-logo"]{object-fit:contain;background:#fff;padding:6px}
+
+/* Long prices (1.000 ALL and up) must never push the add button out of the card */
+.item-foot{flex-wrap:wrap;row-gap:8px}
+.item-foot .ctl{margin-left:auto}

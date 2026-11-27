@@ -113,6 +113,21 @@
     return '<svg viewBox="0 0 120 160" role="img" aria-hidden="true" focusable="false"><path d="M28 36 H84 L80 138 Q80 148 70 148 H42 Q32 148 32 138Z" fill="#E5A126" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/><path d="M84 54 H98 Q106 54 106 64 V100 Q106 110 96 110 H82" fill="none" stroke="#3A3328" stroke-width="3"/><path d="M26 38 Q22 18 40 22 Q46 8 62 16 Q76 8 82 22 Q98 20 86 38Z" fill="#FFF7E0" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/><path d="M42 58 V126 M56 58 V126 M70 58 V126" stroke="#F8C95A" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="46" cy="98" r="2" fill="#FFF1C2"/><circle cx="62" cy="80" r="2.4" fill="#FFF1C2"/><circle cx="72" cy="112" r="1.8" fill="#FFF1C2"/></svg>';
   }
 
+  function glass(name) {
+    var n = (name || '').toLowerCase(), col = /luleshtrydhe|strawberry|mix/.test(n) ? '#E2475A' : /mango|portokall|ananas|karrot/.test(n) ? '#F3A23A' : /kivi|spinaq|lime/.test(n) ? '#8DBB4A' : /dardh|molle|mollë|banane/.test(n) ? '#EBCB73' : '#E9A0B4';
+    return '<svg viewBox="0 0 120 160" role="img" aria-hidden="true" focusable="false"><ellipse cx="60" cy="150" rx="34" ry="6" fill="#000" opacity=".12"/>' +
+      '<path d="M30 30 H90 L82 142 Q81 148 74 148 H46 Q39 148 38 142 Z" fill="#fff" opacity=".7" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M33 56 H87 L81 140 Q80 144 74 144 H46 Q40 144 39 140 Z" fill="' + col + '"/>' +
+      '<path d="M70 30 L84 6" stroke="#C8301C" stroke-width="6" stroke-linecap="round"/><circle cx="52" cy="80" r="4" fill="#fff" opacity=".6"/><circle cx="66" cy="104" r="3" fill="#fff" opacity=".6"/></svg>';
+  }
+  function platter(name) {
+    var n = (name || '').toLowerCase(), salad = /sallat/.test(n), meat = /proshut|sallam/.test(n);
+    var top = salad ? '<circle cx="60" cy="58" r="12" fill="#7DB54A"/><circle cx="82" cy="54" r="12" fill="#5E9A35"/><circle cx="100" cy="62" r="11" fill="#7DB54A"/><circle cx="74" cy="66" r="6" fill="#C8301C"/><circle cx="94" cy="70" r="5" fill="#C8301C"/>'
+      : meat ? '<path d="M44 66 q10 -18 22 0 z" fill="#D9636B"/><path d="M70 66 q10 -18 22 0 z" fill="#C24E5A"/><circle cx="104" cy="60" r="9" fill="#B5434E"/><circle cx="104" cy="60" r="4" fill="#E9A0A6"/><rect x="40" y="70" width="14" height="10" fill="#F2D27A"/>'
+      : '<rect x="44" y="52" width="16" height="16" fill="#F2D27A" stroke="#C9A443"/><rect x="66" y="48" width="18" height="18" fill="#FBF3D9" stroke="#D7CBA4"/><rect x="90" y="54" width="16" height="16" fill="#F2D27A" stroke="#C9A443"/><circle cx="62" cy="76" r="5" fill="#2E2A25"/><circle cx="86" cy="78" r="5" fill="#6F8F2F"/>';
+    return '<svg viewBox="0 0 160 120" role="img" aria-hidden="true" focusable="false"><ellipse cx="80" cy="96" rx="64" ry="10" fill="#000" opacity=".12"/>' +
+      '<rect x="22" y="70" width="116" height="20" rx="10" fill="#B07A45" stroke="#3A3328" stroke-width="3"/><path d="M138 80 h12" stroke="#3A3328" stroke-width="6" stroke-linecap="round"/>' + top + '</svg>';
+  }
   function crepe(desc) {
     var sweet = !/mozzarella|proshut|krudo|sallam|salsi|milanez/i.test(desc || ''), top = sweet ? '#5B3A22' : '#C8301C', dots = sweet ? '#F4E1BA' : '#2F6B2F';
     return '<svg viewBox="0 0 160 120" role="img" aria-hidden="true" focusable="false"><ellipse cx="80" cy="100" rx="62" ry="10" fill="#000" opacity=".12"/>' +
@@ -127,12 +142,14 @@
       if (it.category === 'pizza') return pizza(it.id, it.desc_en, /calzone/i.test(it.name_en));
       if (it.category === 'sandwich') return sandwich(it.desc_en);
       if (it.category === 'beer') return beer();
-      if (it.category === 'crepe') return crepe(it.desc_sq);
+      if (/^crepe/.test(it.category)) return crepe(it.category === 'crepe_savory' ? 'mozzarella' : it.desc_sq);
+      if (it.category === 'smoothie' || it.category === 'juice') return glass(it.name_sq);
+      if (it.category === 'platter') return platter(it.name_sq);
       return drink(it);
     },
     hero: function () { return pizza('hero-house', 'ham, mushrooms, olives, arugula, pomodorini, grana'); },
     category: function (id) {
-      var map = { pizza: pizza('cat-pizza', 'salami, olives, tomato, pepper'), sandwich: sandwich('mozzarella, ham, salad, tomato, cucumber'), soft_drink: drink({ name_en: 'Fanta Orange', name_sq: '' }), beer: beer(), crepe: crepe('Nutella') };
+      var map = { pizza: pizza('cat-pizza', 'salami, olives, tomato, pepper'), sandwich: sandwich('mozzarella, ham, salad, tomato, cucumber'), soft_drink: drink({ name_en: 'Fanta Orange', name_sq: '' }), beer: beer(), crepe: crepe('Nutella'), crepe_sweet: crepe('Nutella'), crepe_savory: crepe('mozzarella'), platter: platter('mix djathrash'), smoothie: glass('luleshtrydhe'), juice: glass('portokalli') };
       return map[id] || map.pizza;
     }
   };

@@ -41,3 +41,13 @@ Waiting on the owner:
 ## Update of 27 Nov 2026 (evening)
 Done: Krepa section (22 crepes, names, prices and ingredients exactly as on Foodini); delivery fee 300 ALL per order (owner); real photos for Elbar Can and Amstel (bottle) from Foodini's Big Market Piazza listing.
 Waiting: the pita sandwich photo and the AI pizza image (nothing received yet); Moretti photo (Foodini's is Moretti La Bianca).
+
+## New menu (owner photos, 27 Nov 2026)
+The whole food menu now comes from the owner's menu photos: 34 pizzas, 24 sandwiches, 13 sweet and 9 savoury crepes, 8 platters/salads/cheeses, 6 smoothies, 8 fruit juices. Soft drinks and beer are unchanged. Source list: data/menu-source.json (checked by tools/check-menu.js).
+Unreadable on the photo (glare), left out until confirmed:
+- Pizza Putaneska: first ingredient before "mocarela".
+- Pizza 4 Djathrat: last ingredient after "grana".
+- Pizza Speciale: the word printed "saleca" (speca?).
+- Crepe Dubai: first word before "pistakio".
+Not on the menu photos: Antipasti. "Krijo krepin tënd" has no price, so it is not orderable.
+Fanta Orange photo is very small (266 px); a larger one would look sharper.

@@ -27,7 +27,7 @@ def expected(kind):
     L=['NEW ORDER — HA DHE HESHT',f'Customer: {NAME}',f'Phone: {PHONE}','Order type: '+('Delivery' if kind=='delivery' else 'Pickup')]
     if kind=='delivery': L+=['Address: '+one(ADDR),'Location details: '+one(LOC)]
     L.append('ORDER ITEMS')
-    items=[('p-margherita',1,900+100,'E madhe, + Djathë shtesë — '+INOTE),('p-pizza-napoli',2,700,None),('d-coca-cola',3,180,None),('b-heineken',1,price('b-heineken'),None)]
+    items=[('p-margherita',1,900+100,'E madhe, + Djathë shtesë — '+INOTE),('p-pizza-with-ham',2,price('p-pizza-with-ham'),None),('d-coca-cola',3,180,None),('b-heineken',1,price('b-heineken'),None)]
     for i,q,u,opt in items:
         L+= [f'{nm(i)} × {q}',f'Unit price: {money(u)}',f'Item total: {money(u*q)}']; sub+=u*q
         if opt: L.append('Options/notes: '+opt)
@@ -44,7 +44,7 @@ def ctxmk(b,datajs=None,menu_body=MENU):
 def build(pg):
     pg.goto(BASE); pg.wait_for_selector('#menuList .item')
     pg.click('.item[data-id=p-margherita] [data-act=opts]'); pg.check('input[value=l]'); pg.check('input[value=x]'); pg.click('#optAdd')
-    pg.click('.item[data-id=p-pizza-napoli] [data-act=add]'); pg.click('.item[data-id=p-pizza-napoli] [data-act=inc]')
+    pg.click('.item[data-id=p-pizza-with-ham] [data-act=add]'); pg.click('.item[data-id=p-pizza-with-ham] [data-act=inc]')
     pg.click('.item[data-id=d-coca-cola] [data-act=add]'); pg.click('.item[data-id=d-coca-cola] [data-act=inc]'); pg.click('.item[data-id=d-coca-cola] [data-act=inc]')
     pg.click('.item[data-id=b-heineken] [data-act=add]')
     pg.click('#mobileCartBtn'); pg.click('#drawerBody [data-a=note][data-k^="p-margherita"]'); pg.fill('#drawerBody textarea[data-k^="p-margherita"]',INOTE)

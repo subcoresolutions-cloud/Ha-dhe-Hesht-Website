@@ -2,7 +2,7 @@
 # Covers: links, search edge cases, 12 viewports (overflow, font size, tap targets, card alignment, checkout fit), keyboard-only use, reduced motion, error states, SEO/JSON-LD, privacy.
 import os,re,json,sys,subprocess,threading,http.server,urllib.parse
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, money
 from playwright.sync_api import sync_playwright
 import tempfile
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); SH=(os.environ.get('SHOT_DIR') or tempfile.mkdtemp(prefix='hdh_qa_'))+'/'
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
         if w in(320,390,768,1280,844): 
             pg.screenshot(path=SH+f'top_{w}x{h}.png'); pg.locator('#menu').scroll_into_view_if_needed(); pg.wait_for_timeout(300); pg.screenshot(path=SH+f'menu_{w}x{h}.png')
         # checkout at this viewport
-        pg.click('#menuList .item[data-id=p-pizza-napoli] [data-act=add]'); pg.click('#menuList .item[data-id=b-heineken] [data-act=add]')
+        pg.click('#menuList .item[data-id=p-pizza-with-ham] [data-act=add]'); pg.click('#menuList .item[data-id=b-heineken] [data-act=add]')
         (pg.click('#mobileCartBtn') if pg.is_visible('#mobileCartBtn') else pg.click('#cartBtn')); pg.wait_for_selector('#drawerBody'); pg.click('#toStep2'); pg.check('input[value=delivery]'); pg.click('#toStep3')
         ovd=pg.evaluate("(()=>{const d=document.querySelector('#cartDialog');return [d.scrollWidth-d.clientWidth,document.querySelector('#drawerBody').scrollWidth-document.querySelector('#drawerBody').clientWidth, document.querySelector('#drawerFoot').getBoundingClientRect().bottom<=innerHeight+1]})()")
         rec('Responsive',f'{w}x{h}: checkout drawer (with errors shown) fits: no side overflow, footer buttons on screen',ovd[0]<=0 and ovd[1]<=0 and ovd[2],ovd)
@@ -109,7 +109,7 @@ with sync_playwright() as pw:
     pg.click('#burger'); pg.keyboard.press('Escape'); pg.wait_for_timeout(200); rec('Mobile','Escape closes the mobile nav',pg.get_attribute('#burger','aria-expanded')=='false')
     # sticky mobile cart bar and body scroll lock
     pg.click('#menuList .item[data-id=p-margherita] [data-act=add]'); pg.click('#mobileCartBtn'); pg.wait_for_timeout(300)
-    rec('Mobile','mobile cart bar appears with count and total after adding',True if pg.inner_text('#mobileCartTotal').strip()=='500 ALL' else False,pg.inner_text('#mobileCartTotal'))
+    rec('Mobile','mobile cart bar appears with count and total after adding',True if pg.inner_text('#mobileCartTotal').strip().replace('\xa0',' ')==money(price('p-margherita')) else False,pg.inner_text('#mobileCartTotal'))
     pg.keyboard.press('Escape'); c.close()
     # ---------- G. reduced motion ----------
     c=newctx(b,390,844,reduced_motion='reduce'); pg=mkpage(c); pg.goto(BASE); pg.wait_for_selector('#menuList .item'); pg.wait_for_timeout(400)

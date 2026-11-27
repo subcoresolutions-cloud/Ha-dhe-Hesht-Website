@@ -30,9 +30,9 @@ with sync_playwright() as p:
     # build order: sizes+extras, plain food, drink, beer
     pg.click('.item[data-id=p-margherita] [data-act=opts]'); pg.check('input[value=l]'); pg.check('input[value=x]'); pg.check('input[value=y]'); pg.click('#optAdd')   # 900+150=1050
     pg.click('.item[data-id=p-margherita] [data-act=opts]'); pg.check('input[value=m]'); pg.click('#optAdd')   # 600
-    pg.click('.item[data-id=p-pizza-napoli] [data-act=add]'); pg.click('.item[data-id=p-pizza-napoli] [data-act=inc]')   # 700*2
+    pg.click('.item[data-id=p-pizza-with-ham] [data-act=add]'); pg.click('.item[data-id=p-pizza-with-ham] [data-act=inc]')
     pg.click('.item[data-id=d-coca-cola] [data-act=add]'); pg.click('.item[data-id=b-heineken] [data-act=add]')
-    exp=1050+600+1400+price('d-coca-cola')+price('b-heineken')
+    exp=1050+600+2*price('p-pizza-with-ham')+price('d-coca-cola')+price('b-heineken')
     check('badge count', pg.inner_text('#cartCount')=='6', pg.inner_text('#cartCount'))
     check('mobile bar total = expected', num(pg.inner_text('#mobileCartTotal'))==exp, pg.inner_text('#mobileCartTotal'))
     pg.click('#mobileCartBtn'); pg.wait_for_timeout(250)
@@ -93,18 +93,18 @@ with sync_playwright() as p:
 
     # ---- verified fee + minimum + required location
     ctx=b.new_context(viewport={'width':390,'height':844}); 
-    d2=data.replace('verified: false,','verified: true,').replace('fee: 300,','fee: 150,').replace('minOrder: 400,','minOrder: 1000,').replace('requireLocation: false,','requireLocation: true,')
+    d2=data.replace('verified: false,','verified: true,').replace('fee: 300,','fee: 150,').replace('minOrder: 400,',f"minOrder: {2*price('p-margherita')},").replace('requireLocation: false,','requireLocation: true,')
     ctx.route('**/js/data.js*',lambda r:r.fulfill(body=d2,content_type='application/javascript'))
     pg=ctx.new_page(); pg.goto(BASE); pg.wait_for_selector('#menuList .item')
     pg.click('.item[data-id=p-margherita] [data-act=add]'); pg.click('#mobileCartBtn'); pg.click('#toStep2'); pg.check('input[value=delivery]')
     pg.fill('#fName','Ana'); pg.fill('#fPhone','069 111 2222'); pg.fill('#fAddr','Rruga Z'); pg.click('#toStep3'); pg.wait_for_timeout(150)
-    check('verified minimum enforced (500 < 1000)', 'minimale' in pg.inner_text('#drawerBody') and pg.locator('#e-location').count()==1, pg.locator('.err, .alert').all_inner_texts().__str__())
+    check('verified minimum enforced (1 pizza < minimum of 2 pizzas)', 'minimale' in pg.inner_text('#drawerBody') and pg.locator('#e-location').count()==1, pg.locator('.err, .alert').all_inner_texts().__str__())
     pg.click('#toStep1'); pg.click('[data-a=inc] >> nth=0'); pg.click('#toStep2'); pg.fill('#fLoc','https://maps.app.goo.gl/abc'); pg.click('#toStep3'); pg.wait_for_timeout(150)
     foot=pg.inner_text('#drawerFoot'); href=pg.get_attribute('#waSend','href'); msg=urllib.parse.unquote(href.split('text=')[1])
-    check('fee 150 added once: 1000+150', 'Totali' in foot and '1.150 ALL' in foot and '(pa dërgesën)' not in foot, foot.replace('\n',' | '))
-    check('message total matches 1.150 L + location', 'TOTAL: 1.150 ALL' in msg and 'maps.app.goo.gl' in msg and 'Delivery fee: 150 ALL' in msg)
+    check('fee 150 added once: 2 pizzas + 150', 'Totali' in foot and money(2*price('p-margherita')+150) in foot and '(pa dërgesën)' not in foot, foot.replace('\n',' | '))
+    check('message total matches 2 pizzas + 150 + location', f"TOTAL: {money(2*price('p-margherita')+150)}" in msg and 'maps.app.goo.gl' in msg and 'Delivery fee: 150 ALL' in msg)
     pg.click('#toStep2b'); pg.check('input[value=pickup]'); pg.click('#toStep3'); pg.wait_for_timeout(150)
-    foot=pg.inner_text('#drawerFoot'); check('pickup: no fee', '150 ALL' not in foot and '1.000 ALL' in foot, foot.replace('\n',' | '))
+    foot=pg.inner_text('#drawerFoot'); check('pickup: no fee', '150 ALL' not in foot and money(2*price('p-margherita')) in foot, foot.replace('\n',' | '))
     ctx.close()
 
     # ---- popup blocked -> same-tab fallback, cart kept
