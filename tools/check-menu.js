@@ -34,7 +34,7 @@ else {
   if (fs.existsSync(up)) JSON.parse(fs.readFileSync(up, 'utf8')).updates.forEach(u => {
     if (u.remove) { const n = rm.length; rm = rm.filter(r => r.name !== u.remove); if (rm.length === n) err('owner update: nothing to remove named ' + u.remove); }
     if (u.match) { const r = rm.find(x => x.name === u.match); if (!r) err('owner update: no item named ' + u.match); else Object.assign(r, u.set); }
-    if (u.add) rm.push(u.add);
+    if (u.add) { let at = -1; rm.forEach((r, i) => { if (r.category === u.add.category) at = i; }); if (at < 0) { const order = M.categories.map(c => c.id), ci = order.indexOf(u.add.category); rm.forEach((r, i) => { if (order.indexOf(r.category) < ci) at = i; }); } rm.splice(at + 1, 0, Object.assign({}, u.add)); }
   });
   if (rm.length !== M.products.length) err(`expected ${rm.length} items (research + owner updates), catalog has ${M.products.length}`);
   rm.forEach((r, i) => {

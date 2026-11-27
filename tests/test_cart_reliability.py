@@ -3,7 +3,7 @@
 import os,re,json,urllib.parse
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, FEE, CATS
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 def check(n,ok,i=''):
@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     check('7 WhatsApp message: lines, subtotal and TOTAL from catalog', all(f"{P[i]['name']['sq'].split(' / ')[0]} × {q}\nUnit price: {money(P[i]['price'])}\nItem total: {money(P[i]['price']*q)}" in m for i,q in want.items()) and f'TOTAL: {money(exp)}' in m and f'Subtotal: {money(exp)}' in m, m[-300:])
     pg.click('#toStep2b'); fill(pg,type_='delivery'); pg.click('#toStep3'); pg.wait_for_selector('#waSend'); m=wa(pg)
     # delivery 400 minimum satisfied here (exp>400). Fee must never be silently added
-    check('7 delivery with unverified fee: fee shown as "to be confirmed", total excludes it', 'Delivery fee: to be confirmed' in m and f'TOTAL: {money(exp)} (excluding delivery fee)' in m, m[-260:])
+    check(f'7 delivery: owner fee {FEE} ALL in message and in TOTAL', f'Delivery fee: {money(FEE)}' in m and f'TOTAL: {money(exp+FEE)}' in m and 'excluding' not in m, m[-260:])
     ctx.close()
     # ---- 6. long notes and special characters (HTML/URL/emoji/quotes/newlines)
     ctx,pg,errs=mk(b); ready(pg); add(pg,'p-margherita'); add(pg,'d-coca-cola'); openCart(pg)

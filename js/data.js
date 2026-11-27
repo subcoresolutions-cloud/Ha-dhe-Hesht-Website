@@ -38,11 +38,11 @@ window.HDH = {
     payment_en: null,
     // About-us text (editable). Only state things you can stand behind; add a real story/photos when you have them.
     about_sq: [
-      "Ha dhe Hesht është pizzeri dhe bar në Vlorë, pranë kryqëzimit të Omonias. Në menu gjen pica, sanduiçe, pije freskuese dhe birra. Mund të na porosisni edhe në Wolt dhe Foodini!",
+      "Ha dhe Hesht është pizzeri dhe bar në Vlorë, pranë kryqëzimit të Omonias. Në menu gjen pica, sanduiçe, krepa, pije freskuese dhe birra. Mund të na porosisni edhe në Wolt dhe Foodini!",
       "Emri e thotë vetë: kur pica është e mirë, fjalët teprojnë. Prandaj thënia jonë: “Pica pa fjalë, shije me zë!”. Disa nga artikujt e menusë mbajnë emrin e shtëpisë, si Pizza Ha & Hesht dhe Sanduiçi Ha & Hesht."
     ],
     about_en: [
-      "Ha dhe Hesht is a pizzeria and bar in Vlorë, near the Omonia intersection. The menu has pizza, sandwiches, soft drinks and beer. You can also order from us through Wolt and Foodini!",
+      "Ha dhe Hesht is a pizzeria and bar in Vlorë, near the Omonia intersection. The menu has pizza, sandwiches, crepes, soft drinks and beer. You can also order from us through Wolt and Foodini!",
       "The name says it all: when the pizza is good, words are too much. Hence our line: “Speechless pizza, flavor that speaks!”. A few menu items carry the house name, like the Ha & Hesht pizza and sandwich."
     ]
   },
@@ -56,15 +56,15 @@ window.HDH = {
       // Each rule is applied ONLY once its own flag is true (a flag left out falls back to "verified").
       // Until the business confirms a value keep its flag false: the site then never adds it and shows "confirmed on WhatsApp".
       verified: false,
-      feeVerified: false,
-      fee: null,                             // number (lek) added to delivery orders, or null = "confirmed on WhatsApp"
+      feeVerified: true,                     // owner confirmed on 27 Nov 2026: 300 ALL per delivery order
+      fee: 300,                              // number (lek) added to delivery orders, or null = "confirmed on WhatsApp"
       minOrderVerified: true,                // owner confirmed a 400 ALL minimum on 15 Oct 2026
       minOrder: 400,                         // number (lek) minimum for delivery orders, or null = none
       requireLocation: false,                // true = customers must also give location details / a map link for delivery
       area_sq: null,                         // delivery area text once confirmed, e.g. "Vlorë qendër"
       area_en: null,
-      note_sq: "Tarifa dhe zona e dërgesës konfirmohen nga pizzeria në WhatsApp.",
-      note_en: "Delivery fee and area are confirmed by the pizzeria on WhatsApp."
+      note_sq: "Dërgesa kushton 300 lekë për çdo porosi. Zona e dërgesës konfirmohet nga pizzeria në WhatsApp.",
+      note_en: "Delivery costs 300 lek per order. The delivery area is confirmed by the pizzeria on WhatsApp."
     }
   }
 };

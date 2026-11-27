@@ -2,7 +2,7 @@ import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import json,re,urllib.parse
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, FEE, CATS
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); ROOT=ROOT+''
 res=[]; fails=[]
@@ -63,9 +63,9 @@ with sync_playwright() as p:
     # ---------- C. browse / search / cart math ----------
     ctx,pg,L=mk(b,1280,900); pg.goto(BASE); pg.wait_for_selector('#menuList .item')
     total_items=pg.locator('#menuList .item').count(); check(f'menu shows {N} items (catalog)', total_items==N, total_items)
-    tabs=pg.locator('#tabs .tab').count(); check('tabs: all + 4 categories', tabs==5, tabs)
+    tabs=pg.locator('#tabs .tab').count(); check(f'tabs: all + {CATS} categories', tabs==CATS+1, tabs)
     counts=[]
-    for i in range(1,5):
+    for i in range(1,CATS+1):
         pg.click(f'#tabs .tab >> nth={i}'); counts.append(pg.locator('#menuList .item').count())
     check(f'category counts match catalog {COUNTS}', counts==COUNTS, counts)
     pg.click('#tabs .tab >> nth=0')
@@ -108,7 +108,7 @@ with sync_playwright() as p:
     nocur=data.replace('currencyLabel: "ALL",','')
     ctx,pg,L=mk(b,datajs=nocur); pg.goto(BASE); pg.wait_for_selector('#menuList .item'); check('missing currencyLabel falls back to ALL, no "undefined"', 'undefined' not in pg.inner_text('body') and ' ALL' in pg.inner_text('#menuList')); ctx.close()
     # verified delivery fee math + minimum
-    fee=data.replace('verified: false','verified: true').replace('fee: null','fee: 200').replace('feeVerified: false','feeVerified: true').replace('minOrder: 400,','minOrder: 1000,')
+    fee=data.replace('verified: false','verified: true').replace('fee: 300,','fee: 200,').replace('minOrder: 400,','minOrder: 1000,')
     ctx,pg,L=mk(b,datajs=fee); pg.goto(BASE); pg.wait_for_selector('#menuList .item')
     pg.fill('#search','heineken'); pg.wait_for_timeout(250); pg.click('#menuList .item >> nth=0 >> [data-act=add]'); pg.click('#cartBtn'); pg.click('#toStep2'); pg.check('input[value=delivery]'); pg.fill('#fName','Test'); pg.fill('#fPhone','069 381 2566'); pg.fill('#fAddr','Rr X 1'); pg.check('#fAge'); pg.click('#toStep3')
     check('below delivery minimum is blocked', pg.locator('#waSend').count()==0 and pg.locator('#e-min').count()==1)

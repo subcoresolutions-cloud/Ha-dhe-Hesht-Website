@@ -2,7 +2,7 @@ import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import json,re,urllib.parse
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, FEE, CATS, money
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766')
 menu=open(ROOT+'data/menu.js',encoding='utf-8').read()
@@ -65,11 +65,11 @@ with sync_playwright() as p:
     pg.fill('#fAddr','Rruga Y 12'); pg.fill('#fNote','Zilja prishur'); pg.click('#toStep3'); pg.wait_for_timeout(200)
     rev=pg.inner_text('#drawerBody'); foot=pg.inner_text('#drawerFoot')
     check('review shows service + not-sent notice', 'Dërgesë' in rev and 'nuk është dërguar ende' in rev)
-    check('fee unknown -> labelled excl. delivery, nothing silently added', 'pa dërgesën' in foot and num(re.search(r'Totali \(pa dërgesën\)\s*([\d.]+ ALL)',foot).group(1))==exp2)
+    check(f'owner fee {FEE} ALL added exactly once on delivery', 'pa dërgesën' not in foot and money(FEE) in foot and money(exp2+FEE) in foot, foot); exp2+=FEE
     href=pg.get_attribute('#waSend','href'); msg=urllib.parse.unquote(href.split('text=')[1]); print(msg)
     tot_msg=int(re.search(r'TOTAL: ([\d.]+) ALL',msg).group(1).replace('.',''))
     lines=[int(x.replace('.','')) for x in re.findall(r'Item total: ([\d.]+) ALL',msg)]
-    check('message total == screen total == sum(line totals)', tot_msg==exp2==sum(lines), f'{tot_msg} {exp2} {sum(lines)}')
+    check('message total == screen total == sum(line totals) + owner fee', tot_msg==exp2==sum(lines)+FEE, f'{tot_msg} {exp2} {sum(lines)}')
     check('message has location/notes/instruction fields', 'Zilja prishur' in msg and 'Rruga Y 12' in msg and 'pa ullinj' in msg)
     # send once even on double click; cart kept
     pages=[]; ctx.on('page',lambda q:pages.append(q))
@@ -93,7 +93,7 @@ with sync_playwright() as p:
 
     # ---- verified fee + minimum + required location
     ctx=b.new_context(viewport={'width':390,'height':844}); 
-    d2=data.replace('verified: false,','verified: true,').replace('fee: null,    ','fee: 150,     ').replace('feeVerified: false','feeVerified: true').replace('minOrder: 400,','minOrder: 1000,').replace('requireLocation: false,','requireLocation: true,')
+    d2=data.replace('verified: false,','verified: true,').replace('fee: 300,','fee: 150,').replace('minOrder: 400,','minOrder: 1000,').replace('requireLocation: false,','requireLocation: true,')
     ctx.route('**/js/data.js*',lambda r:r.fulfill(body=d2,content_type='application/javascript'))
     pg=ctx.new_page(); pg.goto(BASE); pg.wait_for_selector('#menuList .item')
     pg.click('.item[data-id=p-margherita] [data-act=add]'); pg.click('#mobileCartBtn'); pg.click('#toStep2'); pg.check('input[value=delivery]')

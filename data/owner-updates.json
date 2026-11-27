@@ -1,9 +1,228 @@
 {
   "note": "Menu changes the owner gave directly. tools/check-menu.js applies these on top of the October 2026 research file before comparing it with data/menu.js. Add an entry here for every owner-approved change.",
   "updates": [
-    {"date": "2026-11-27", "remove": "Kaon Lager", "reason": "Owner's new beer list (Elbar Can, Heineken, Moretti, Korça, Amstel)"},
-    {"date": "2026-11-27", "remove": "Bavaria", "reason": "Owner's new beer list"},
-    {"date": "2026-11-27", "match": "Elbar", "set": {"name": "Elbar Can", "price_all": 180}},
-    {"date": "2026-11-27", "match": "Heineken", "set": {"price_all": 250}}
+    {
+      "date": "2026-11-27",
+      "remove": "Kaon Lager",
+      "reason": "Owner's new beer list (Elbar Can, Heineken, Moretti, Korça, Amstel)"
+    },
+    {
+      "date": "2026-11-27",
+      "remove": "Bavaria",
+      "reason": "Owner's new beer list"
+    },
+    {
+      "date": "2026-11-27",
+      "match": "Elbar",
+      "set": {
+        "name": "Elbar Can",
+        "price_all": 180
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "match": "Heineken",
+      "set": {
+        "price_all": 250
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Krep çokollatë",
+        "price_all": 150
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Krep Nutella",
+        "price_all": 250
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Krep çokollatë",
+        "price_all": 300
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Kinder + Bueno + Ferrero",
+        "price_all": 350
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Strawberry",
+        "price_all": 300
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Lotus",
+        "price_all": 330
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Oreo",
+        "price_all": 330
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Banana Strawberry",
+        "price_all": 300
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Triple Chocolate",
+        "price_all": 380
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Dubai",
+        "price_all": 400
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Mix Coco",
+        "price_all": 450
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Mix Fruta",
+        "price_all": 450
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Ha dhe Hesht",
+        "price_all": 450
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Classic",
+        "price_all": 250
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Four Cheese",
+        "price_all": 350
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Diavolo",
+        "price_all": 250
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Milanez",
+        "price_all": 300
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Salsicce",
+        "price_all": 300
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Fshati",
+        "price_all": 350
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Philadelphia Prosciutto",
+        "price_all": 350
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Krudo",
+        "price_all": 350
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    },
+    {
+      "date": "2026-11-27",
+      "add": {
+        "category": "crepe",
+        "name": "Ha dhe Hesht",
+        "price_all": 450
+      },
+      "reason": "Crepes section as on Foodini (owner request, 27 Nov 2026)"
+    }
   ]
 }

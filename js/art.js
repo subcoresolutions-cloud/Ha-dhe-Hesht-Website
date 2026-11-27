@@ -113,16 +113,26 @@
     return '<svg viewBox="0 0 120 160" role="img" aria-hidden="true" focusable="false"><path d="M28 36 H84 L80 138 Q80 148 70 148 H42 Q32 148 32 138Z" fill="#E5A126" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/><path d="M84 54 H98 Q106 54 106 64 V100 Q106 110 96 110 H82" fill="none" stroke="#3A3328" stroke-width="3"/><path d="M26 38 Q22 18 40 22 Q46 8 62 16 Q76 8 82 22 Q98 20 86 38Z" fill="#FFF7E0" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/><path d="M42 58 V126 M56 58 V126 M70 58 V126" stroke="#F8C95A" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="46" cy="98" r="2" fill="#FFF1C2"/><circle cx="62" cy="80" r="2.4" fill="#FFF1C2"/><circle cx="72" cy="112" r="1.8" fill="#FFF1C2"/></svg>';
   }
 
+  function crepe(desc) {
+    var sweet = !/mozzarella|proshut|krudo|sallam|salsi|milanez/i.test(desc || ''), top = sweet ? '#5B3A22' : '#C8301C', dots = sweet ? '#F4E1BA' : '#2F6B2F';
+    return '<svg viewBox="0 0 160 120" role="img" aria-hidden="true" focusable="false"><ellipse cx="80" cy="100" rx="62" ry="10" fill="#000" opacity=".12"/>' +
+      '<path d="M18 92 Q80 10 142 92 Z" fill="#E9B866" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M18 92 Q80 54 142 92" fill="#D79A44" stroke="#3A3328" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M40 70 Q60 52 80 66 T120 62" fill="none" stroke="' + top + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="62" cy="60" r="4" fill="' + dots + '"/><circle cx="96" cy="58" r="4" fill="' + dots + '"/><circle cx="80" cy="44" r="3.5" fill="' + dots + '"/></svg>';
+  }
+
   window.HDHArt = {
     forItem: function (it) {
       if (it.category === 'pizza') return pizza(it.id, it.desc_en, /calzone/i.test(it.name_en));
       if (it.category === 'sandwich') return sandwich(it.desc_en);
       if (it.category === 'beer') return beer();
+      if (it.category === 'crepe') return crepe(it.desc_sq);
       return drink(it);
     },
     hero: function () { return pizza('hero-house', 'ham, mushrooms, olives, arugula, pomodorini, grana'); },
     category: function (id) {
-      var map = { pizza: pizza('cat-pizza', 'salami, olives, tomato, pepper'), sandwich: sandwich('mozzarella, ham, salad, tomato, cucumber'), soft_drink: drink({ name_en: 'Fanta Orange', name_sq: '' }), beer: beer() };
+      var map = { pizza: pizza('cat-pizza', 'salami, olives, tomato, pepper'), sandwich: sandwich('mozzarella, ham, salad, tomato, cucumber'), soft_drink: drink({ name_en: 'Fanta Orange', name_sq: '' }), beer: beer(), crepe: crepe('Nutella') };
       return map[id] || map.pizza;
     }
   };

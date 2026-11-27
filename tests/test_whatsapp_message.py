@@ -1,6 +1,8 @@
 import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import json,re,urllib.parse
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import FEE
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766')
 res=[]
@@ -30,8 +32,8 @@ with sync_playwright() as p:
     sub=int(re.search(r'Subtotal: ([\d.]+) ALL',msg).group(1).replace('.',''))
     items=sum(int(x.replace('.','')) for x in re.findall(r'Item total: ([\d.]+) ALL',msg))
     screen=re.search(r'([\d.]+) ALL',pg.inner_text('#drawerFoot').split('Totali')[-1]) 
-    check('sum items = subtotal = total (fee pending)', items==sub==tot, f'{items} {sub} {tot}')
-    check('pending fee not invented', 'Delivery fee: to be confirmed by the pizzeria' in msg and '(excluding delivery fee)' in msg)
+    check(f'sum items = subtotal; total = subtotal + owner fee {FEE}', items==sub and tot==sub+FEE, f'{items} {sub} {tot}')
+    check('owner fee shown, nothing else invented', f'Delivery fee: {FEE} ALL' in msg and 'excluding delivery fee' not in msg)
     check('screen total matches', str(tot).replace('','') and ('{:,}'.format(tot).replace(',','.')+' ALL') in pg.inner_text('#drawerFoot'), pg.inner_text('#drawerFoot')[:80].replace('\n',' | '))
     check('18+ line', 'Customer confirms they are 18 or older.' in msg)
     # click: popup opens, not claimed sent

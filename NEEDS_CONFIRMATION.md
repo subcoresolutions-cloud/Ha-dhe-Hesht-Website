@@ -37,3 +37,7 @@ Waiting on the owner:
 - **Soft drinks at 180 ALL**: 14 already are. Water (Spring, Glina) and Dhallë are 100, Dragon and Golden Eagle 200, Red Bull 300. Should these also become 180?
 - **Beer photos**: Foodini's Elbar photo is a bottle (menu says can) and its Moretti photo is Moretti La Bianca; Amstel has no photo. These keep the illustration until correct photos are supplied.
 - **Foodini extras**: Foodini also lists crepes, toasts and smoothies that are not on the website. Add them?
+
+## Update of 27 Nov 2026 (evening)
+Done: Krepa section (22 crepes, names, prices and ingredients exactly as on Foodini); delivery fee 300 ALL per order (owner); real photos for Elbar Can and Amstel (bottle) from Foodini's Big Market Piazza listing.
+Waiting: the pita sandwich photo and the AI pizza image (nothing received yet); Moretti photo (Foodini's is Moretti La Bianca).

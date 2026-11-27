@@ -3,7 +3,7 @@
 import os,re,json,urllib.parse
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, FEE, CATS
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 def check(n,ok,i=''):
@@ -32,8 +32,8 @@ def expected(kind):
         L+= [f'{nm(i)} × {q}',f'Unit price: {money(u)}',f'Item total: {money(u*q)}']; sub+=u*q
         if opt: L.append('Options/notes: '+opt)
     L.append(f'Subtotal: {money(sub)}')
-    if kind=='delivery': L.append('Delivery fee: to be confirmed by the pizzeria')
-    L.append(f'TOTAL: {money(sub)}'+(' (excluding delivery fee)' if kind=='delivery' else ''))
+    if kind=='delivery': L.append(f'Delivery fee: {money(FEE)}')
+    L.append(f'TOTAL: {money(sub+(FEE if kind=="delivery" else 0))}')
     L.append('Additional notes: '+one(ONOTE)); L.append('Customer confirms they are 18 or older.')
     L.append('Please confirm availability and the estimated preparation or delivery time.')
     return '\n'.join(L),sub
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
         check(f'[{kind}] encoding round-trips (decode(encode(msg)) == msg, UTF-8)', urllib.parse.quote(msg,safe="-_.!~*'()")==text)
         check(f'[{kind}] newlines are %0A, Albanian Ë/Ç/ë/ç are UTF-8 (%C3%8B, %C3%87)', text.count('%0A')==msg.count('\n') and '%C3%8B' in text and '%C3%87' in text)
         check(f'[{kind}] link well under the 7000-char safety limit', len(href)<7000, len(href))
-        check(f'[{kind}] review screen total == message total', money(sub) in pg.inner_text('#drawerFoot').replace('\xa0',' '))
+        check(f'[{kind}] review screen total == message total', money(sub+(FEE if kind=='delivery' else 0)) in pg.inner_text('#drawerFoot').replace('\xa0',' '))
         check(f'[{kind}] review warns the order is NOT sent and the customer must press Send', 'nuk është dërguar' in pg.inner_text('#drawerBody').lower() and 'Dërgo” në WhatsApp' in pg.inner_text('#drawerBody'))
         check(f'[{kind}] no page errors', not errs, errs)
         if kind=='delivery':

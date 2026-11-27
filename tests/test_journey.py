@@ -2,7 +2,7 @@
 import os,re,json,urllib.parse
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from catalog import N, COUNTS, price
+from catalog import N, COUNTS, price, FEE, CATS
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 import tempfile; SHOTS=os.environ.get('SHOT_DIR') or tempfile.mkdtemp(prefix='hdh_shots_')
@@ -59,8 +59,8 @@ with sync_playwright() as pw:
             pr=P[l['id']]; okl&= nm.startswith(pr['name']['sq']) and int(q)==l['qty'] and int(u.replace('.',''))==pr['price'] and int(t.replace('.',''))==pr['price']*l['qty']
         check(f'{label}: message lines = cart lines = catalog names & prices', okl, got)
         sub=int(re.search(r'Subtotal: ([\d.]+) ALL',m).group(1).replace('.','')); tot=int(re.search(r'TOTAL: ([\d.]+) ALL',m).group(1).replace('.',''))
-        check(f'{label}: subtotal == independently computed ({exp_sub})', sub==exp_sub==tot, (sub,tot,exp_sub))
-        check(f'{label}: fee not fabricated', 'Delivery fee: to be confirmed by the pizzeria' in m and 'excluding delivery fee' in m)
+        check(f'{label}: subtotal == independently computed ({exp_sub}), total = subtotal + owner fee', sub==exp_sub and tot==exp_sub+FEE, (sub,tot,exp_sub))
+        check(f'{label}: only the owner-confirmed fee is added', f'Delivery fee: {FEE} ALL' in m and 'excluding delivery fee' not in m)
         check(f'{label}: screen total == message total', money(tot) in foot, foot[:120])
         check(f'{label}: message ends with confirmation request & is under URL limit', m.rstrip().endswith('estimated preparation or delivery time.') and len(href)<7000, len(href))
         # --- click: real navigation target

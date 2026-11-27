@@ -29,13 +29,14 @@
       add: 'Shto', addTail: 'në shportë', choose: 'Zgjidh', added: 'U shtua në shportë: ', removed: 'U hoq: ', inCart: 'në shportë',
       inc: 'Shto një', dec: 'Hiq një', remove: 'Hiq', qty: 'Sasia', addNote: 'Shto shënim', editNote: 'Ndrysho shënimin', notePh: 'p.sh. pa qepë, shumë e pjekur…',
       orderNote: 'Shënim për porosinë (opsionale)', orderNotePh: 'p.sh. zilja nuk punon, telefononi kur mbërrini…',
-      emptyT: 'Shporta është bosh', emptyP: 'Shto pica, sanduiçe ose pije nga menuja.', browse: 'Shiko menunë',
+      emptyT: 'Shporta është bosh', emptyP: 'Shto pica, sanduiçe, krepa ose pije nga menuja.', browse: 'Shiko menunë',
       subtotal: 'Nënshuma', deliveryFee: 'Dërgesa', feeConfirm: 'konfirmohet në WhatsApp', total: 'Totali', totalNote: 'Totali përfundimtar konfirmohet nga pizzeria.',
       next: 'Vazhdo', back: 'Mbrapa', toReview: 'Rishiko porosinë', cart: 'Shporta',
       how: 'Si e merr porosinë?', pickup: 'Marrje në lokal', delivery: 'Dërgesë', name: 'Emri', phone: 'Numri i telefonit', address: 'Adresa e dërgesës',
       addressHint: 'Rruga, numri, pika referimi (p.sh. pranë Omonias).', ageOk: 'Konfirmoj se jam mbi 18 vjeç (shporta ka birrë).',
       eName: 'Shkruaj emrin.', ePhone: 'Shkruaj një numër telefoni të vlefshëm (7–15 shifra; lejohen +, hapësira, viza).', eAddress: 'Shkruaj adresën për dërgesë.', eAge: 'Duhet të konfirmosh moshën për të porositur birrë.',
       eMin: function (n) { return 'Porosia minimale për dërgesë është ' + fmt(n) + '.'; },
+      areaLater: 'Zona e dërgesës konfirmohet nga pizzeria në WhatsApp.',
       minShort: function (n) { return 'Shto edhe ' + fmt(n) + ' për të porositur me dërgesë, ose zgjidh marrjen në lokal.'; },
       review: 'Rishiko porosinë', send: 'Dërgo në WhatsApp', copy: 'Kopjo mesazhin', copied: 'Mesazhi u kopjua', edit: 'Ndrysho',
       type: 'Lloji', customer: 'Klienti', items: 'Artikujt', notes: 'Shënim',
@@ -48,7 +49,7 @@
       msgSub: 'Nënshuma', msgFee: 'Dërgesa', msgFeeConf: 'për t’u konfirmuar', msgTotal: 'Totali', msgNote: 'Shënim', msgAge: 'Konfirmoj se jam mbi 18 vjeç.', msgItemNote: 'shënim',
       pickupName: 'Marrje në lokal', deliveryName: 'Dërgesë', steps: ['Shporta', 'Detajet', 'Rishiko'], thanks: 'Faleminderit!',
       title: 'Ha dhe Hesht – Pica & sanduiçe në Vlorë | Porosit në WhatsApp',
-      intro: 'Ha dhe Hesht është pizzeri dhe bar në Vlorë. Zgjidh nga menuja me pica, sanduiçe, pije freskuese dhe birra, dhe porosit në pak hapa.',
+      intro: 'Ha dhe Hesht është pizzeri dhe bar në Vlorë. Zgjidh nga menuja me pica, sanduiçe, krepa, pije freskuese dhe birra, dhe porosit në pak hapa.',
       each: 'për copë', lineTotal: 'Totali i rreshtit', cancel: 'Anulo', addMore: 'Shto më shumë', clearCart: 'Boshatis shportën', clearAsk: 'Të boshatisim shportën?', yesClear: 'Po, boshatis',
       cartTotalHint: 'Dërgesa (nëse e zgjedh) dhe totali përfundimtar shfaqen në hapin tjetër.', totalExDel: 'Totali (pa dërgesën)', feeLater: 'Dërgesa nuk është përfshirë: konfirmohet nga pizzeria në WhatsApp.',
       phoneHint: 'Çdo format pranohet (p.sh. 069 123 4567 ose +355 69 123 4567).', locOpt: 'Vendndodhja ose lidhje harte (opsionale)', locReq: 'Vendndodhja ose lidhje harte *', locHint: 'p.sh. lidhje nga Google Maps ose një pikë referimi.', locShort: 'Vendndodhja',
@@ -67,13 +68,14 @@
       add: 'Add', addTail: 'to cart', choose: 'Choose', added: 'Added to cart: ', removed: 'Removed: ', inCart: 'in cart',
       inc: 'Add one', dec: 'Remove one', remove: 'Remove', qty: 'Quantity', addNote: 'Add note', editNote: 'Edit note', notePh: 'e.g. no onions, well done…',
       orderNote: 'Note for the order (optional)', orderNotePh: 'e.g. doorbell is broken, call when you arrive…',
-      emptyT: 'Your cart is empty', emptyP: 'Add pizza, sandwiches or drinks from the menu.', browse: 'See the menu',
+      emptyT: 'Your cart is empty', emptyP: 'Add pizza, sandwiches, crepes or drinks from the menu.', browse: 'See the menu',
       subtotal: 'Subtotal', deliveryFee: 'Delivery', feeConfirm: 'confirmed on WhatsApp', total: 'Total', totalNote: 'The final total is confirmed by the pizzeria.',
       next: 'Continue', back: 'Back', toReview: 'Review order', cart: 'Cart',
       how: 'How do you want your order?', pickup: 'Pickup', delivery: 'Delivery', name: 'Name', phone: 'Phone number', address: 'Delivery address',
       addressHint: 'Street, number, landmark (e.g. near Omonia).', ageOk: 'I confirm I am 18 or older (your cart contains beer).',
       eName: 'Please enter your name.', ePhone: 'Please enter a valid phone number (7–15 digits; +, spaces and dashes are fine).', eAddress: 'Please enter the delivery address.', eAge: 'You must confirm your age to order beer.',
       eMin: function (n) { return 'The minimum order for delivery is ' + fmt(n) + '.'; },
+      areaLater: 'The delivery area is confirmed by the pizzeria on WhatsApp.',
       minShort: function (n) { return 'Add ' + fmt(n) + ' more to order delivery, or choose pickup.'; },
       review: 'Review your order', send: 'Send on WhatsApp', copy: 'Copy message', copied: 'Message copied', edit: 'Edit',
       type: 'Type', customer: 'Customer', items: 'Items', notes: 'Note',
@@ -86,7 +88,7 @@
       msgSub: 'Subtotal', msgFee: 'Delivery', msgFeeConf: 'to be confirmed', msgTotal: 'Total', msgNote: 'Note', msgAge: 'I confirm I am 18 or older.', msgItemNote: 'note',
       pickupName: 'Pickup', deliveryName: 'Delivery', steps: ['Cart', 'Details', 'Review'], thanks: 'Thank you!',
       title: 'Ha dhe Hesht – Pizza & sandwiches in Vlorë | Order on WhatsApp',
-      intro: 'Ha dhe Hesht is a pizzeria and bar in Vlorë. Pick from our pizza, sandwiches, soft drinks and beer, and order in a few steps.',
+      intro: 'Ha dhe Hesht is a pizzeria and bar in Vlorë. Pick from our pizza, sandwiches, crepes, soft drinks and beer, and order in a few steps.',
       each: 'each', lineTotal: 'Line total', cancel: 'Cancel', addMore: 'Add more', clearCart: 'Empty the cart', clearAsk: 'Empty your cart?', yesClear: 'Yes, empty it',
       cartTotalHint: 'Delivery (if you choose it) and the final total are shown in the next step.', totalExDel: 'Total (excl. delivery)', feeLater: 'Delivery is not included: the pizzeria confirms it on WhatsApp.',
       phoneHint: 'Any format is accepted (e.g. 069 123 4567 or +355 69 123 4567).', locOpt: 'Location details or map link (optional)', locReq: 'Location details or map link *', locHint: 'e.g. a Google Maps link or a landmark.', locShort: 'Location',
@@ -195,7 +197,7 @@
     catalogState = 'loading'; renderAll();
     if (menuScript) menuScript.remove(); try { delete window.HDH_MENU; } catch (e) { window.HDH_MENU = undefined; }
     var sc = document.createElement('script'), finished = false;
-    var ASSET_V = '202611272019';   // set by tools/bump-version.sh (cache busting)
+    var ASSET_V = '202611272049';   // set by tools/bump-version.sh (cache busting)
     sc.src = 'data/menu.js?v=' + (retryCount ? Date.now() : ASSET_V); menuScript = sc;
     function fail(why) { if (finished) return; finished = true; clearTimeout(timer); console.error('[menu] could not load catalog:', why); catalogState = 'error'; renderAll(); }
     var timer = setTimeout(function () { fail('timeout'); }, 10000);
@@ -239,6 +241,7 @@
     pizza: '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" opacity=".18" d="M32 4C16 4 6 14 4 20c14 8 42 8 56 0C58 14 48 4 32 4Z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M4 20C6 14 16 4 32 4s26 10 28 16L32 60 4 20Z"/><circle cx="26" cy="22" r="4" fill="currentColor"/><circle cx="38" cy="26" r="3.5" fill="currentColor"/><circle cx="31" cy="38" r="3.5" fill="currentColor"/></svg>',
     sandwich: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26c0-10 10-16 24-16s24 6 24 16Z" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 32h48M10 38c6 4 10-4 16 0s10-4 16 0 10-4 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 44h48v4c0 5-4 8-9 8H17c-5 0-9-3-9-8Z" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
     soft_drink: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6h16v8l4 6v36a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V20l4-6Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 30h24M20 44h24" stroke="currentColor" stroke-width="3"/></svg>',
+    crepe: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50 Q32 6 58 50 Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M6 50 Q32 32 58 50" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 38 Q28 30 36 36 T48 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
     beer: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h28v38a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M42 22h6a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-6M14 14c0-6 6-8 10-6 3-4 10-4 12 0 4-2 6 2 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M23 26v22M32 26v22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
   };
 
@@ -773,7 +776,7 @@
       var dr = deliveryRules(), parts = [], ar = O.delivery.verified ? pick(O.delivery, 'area') : '';
       if (dr.fee != null) parts.push(z.fee + ': ' + fmt(dr.fee)); if (dr.min != null) parts.push(z.min + ': ' + fmt(dr.min)); if (ar) parts.push(z.area + ': ' + ar);
       dv += esc(parts.join(' · ') + (parts.length ? '.' : ''));
-      if (dr.fee == null || !ar) dv += (parts.length ? ' ' : '') + esc(pick(O.delivery, 'note'));
+      if (dr.fee == null) dv += (parts.length ? ' ' : '') + esc(pick(O.delivery, 'note')); else if (!ar) dv += ' ' + esc(t('areaLater'));
       sv += dv + '</li>';
     }
     var pay = pick(B, 'payment'); if (pay) sv += '<li><strong>' + esc(z.payT) + ':</strong> ' + esc(pay) + '</li>';
