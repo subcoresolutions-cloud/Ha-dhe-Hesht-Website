@@ -8,7 +8,7 @@ Where to change each one is in brackets.
 |---|---|---|
 | Name spelling | **Ha dhe Hesht** (no accent) | whole site |
 | WhatsApp / phone | 069 381 2566 (+355 69 381 2566) is on WhatsApp | `js/data.js` → `whatsappNumber` |
-| Opening hours | 11:00–23:00 (Wolt also lists Mon–Sun 11:00–23:00, so the site says "every day") | `js/data.js` → `hours_sq/en` |
+| Opening hours | 12:00–22:00 every day (owner, 27 Nov 2026; Wolt currently shows 10:00–22:00) | `js/data.js` → `hours_sq/en` |
 | Minimum order | 400 ALL, applied to **delivery** orders only (see question 1) | `js/data.js` → `order.delivery.minOrder` |
 
 ## Still open
@@ -28,3 +28,12 @@ Where to change each one is in brackets.
 11. **Albanian ingredient texts** were translated from the English listing text and should be read by a native speaker.
 12. **Public URL.** Canonical and share-image URLs need to know whether the site stays on github.io or moves to a custom domain.
 13. **Customer ratings** found in research (Wolt 8.2, Google 4.6, SE MENY 4.5) are intentionally not shown.
+
+## Owner update of 27 Nov 2026
+Done: hours 12:00–22:00; beer list Elbar Can 180, Heineken 250, Moretti 250, Korça 200, Amstel 250 (Kaon and Bavaria removed); Wolt + Foodini buttons (Foodini page verified: https://foodini.al/res/pizzeria_ha_dhe_hesht); "You can also order from us through Wolt and Foodini!" in the description; photos for Heineken and Korça (from the restaurant's own Foodini listing).
+Waiting on the owner:
+- **New menu photographs** and the **pita sandwich photo** (the "Menuja dhe foto" folder was empty). Until then the current 60-item menu stays.
+- **Mix Djathë, Mix Proshutë, Antipasti**: not on Wolt or Foodini, so they come with the new menu photos.
+- **Soft drinks at 180 ALL**: 14 already are. Water (Spring, Glina) and Dhallë are 100, Dragon and Golden Eagle 200, Red Bull 300. Should these also become 180?
+- **Beer photos**: Foodini's Elbar photo is a bottle (menu says can) and its Moretti photo is Moretti La Bianca; Amstel has no photo. These keep the illustration until correct photos are supplied.
+- **Foodini extras**: Foodini also lists crepes, toasts and smoothies that are not on the website. Add them?

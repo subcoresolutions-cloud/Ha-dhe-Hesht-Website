@@ -392,3 +392,18 @@ dialog::backdrop{background:rgba(20,16,12,.62)}
   .drawer-foot>.hint{display:none}
   .drawer-foot .foot-actions .btn{min-height:44px}
 }
+
+/* Wolt / Foodini ordering buttons (brand colours, dark text for AA contrast) */
+.platforms{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.platforms-hero{margin-top:12px}
+.platforms-wrap{margin-top:22px;text-align:center}
+.platforms-wrap .platforms{justify-content:center}
+.platforms-title{font-weight:600;margin:0 0 6px}
+.btn-platform{text-transform:uppercase;border:0;color:#0d1b22;font-weight:800;letter-spacing:.04em;min-height:48px;padding:0 20px;text-decoration:none}
+.btn-platform::after{content:"↗";margin-left:.45em;font-weight:700}
+.btn-wolt{background:#009de0}
+.btn-foodini{background:#8dc63f}
+.btn-platform:hover{filter:brightness(1.06);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.btn-platform.btn-sm{min-height:44px;padding:0 14px;font-size:.9rem}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:420px){.platforms .btn-platform{flex:1 1 100%;justify-content:center}}

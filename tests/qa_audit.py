@@ -1,6 +1,8 @@
 # Independent QA audit (not part of run_all.sh because it takes ~3 min): python3 tests/qa_audit.py  -> prints PASS/FAIL per check; screenshots go to $SHOT_DIR or a temp folder.
 # Covers: links, search edge cases, 12 viewports (overflow, font size, tap targets, card alignment, checkout fit), keyboard-only use, reduced motion, error states, SEO/JSON-LD, privacy.
 import os,re,json,sys,subprocess,threading,http.server,urllib.parse
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 import tempfile
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); SH=(os.environ.get('SHOT_DIR') or tempfile.mkdtemp(prefix='hdh_qa_'))+'/'
@@ -35,19 +37,19 @@ with sync_playwright() as pw:
     pg.set_viewport_size({'width':1280,'height':800}); pg.goto(BASE); pg.wait_for_selector('#menuList .item'); sc=[]
     for h in ['#menu','#rreth','#kontakt']:
         if h[1:] in ids:
-            pg.click(f'#nav a[href="{h}"]'); pg.wait_for_timeout(700); sc.append((h,round(pg.evaluate(f"document.querySelector('{h}').getBoundingClientRect().top"))))
+            pg.click(f'#nav a[href="{h}"]'); pg.wait_for_timeout(1400); sc.append((h,round(pg.evaluate(f"document.querySelector('{h}').getBoundingClientRect().top"))))
     rec('Nav','desktop nav links scroll their section under the sticky header (top 0..260px)',all(-5<=t<=260 for _,t in sc),sc)
     # ---------- B. no NaN/undefined anywhere ----------
     pg.goto(BASE); pg.wait_for_selector('#menuList .item'); body=pg.inner_text('body')
     rec('Content','no "undefined", "NaN", "null", "[object" text on the page',not re.search(r'undefined|NaN|\bnull\b|\[object',body),re.findall(r'.{20}(?:undefined|NaN|null|\[object).{20}',body)[:3])
-    pr=pg.eval_on_selector_all('#menuList .item .price','e=>e.map(x=>x.textContent.trim())'); rec('Content','62 visible prices all formatted "N ALL" or "N.NNN ALL"',len(pr)==62 and all(re.fullmatch(r'(?:nga )?\d{1,3}(\.\d{3})* ALL',p.replace('\xa0',' ')) for p in pr),[p for p in pr if not re.fullmatch(r'(?:nga )?\d{1,3}(\.\d{3})* ALL',p.replace('\xa0',' '))][:3])
+    pr=pg.eval_on_selector_all('#menuList .item .price','e=>e.map(x=>x.textContent.trim())'); rec('Content',f'{N} visible prices all formatted "N ALL" or "N.NNN ALL"',len(pr)==N and all(re.fullmatch(r'(?:nga )?\d{1,3}(\.\d{3})* ALL',p.replace('\xa0',' ')) for p in pr),[p for p in pr if not re.fullmatch(r'(?:nga )?\d{1,3}(\.\d{3})* ALL',p.replace('\xa0',' '))][:3])
     # ---------- C. search edge cases ----------
     def srch(q):
         pg.fill('#search',q); pg.wait_for_timeout(350); return pg.locator('#menuList .item').count()
-    pg.errs.clear(); cases={'(':None,'[':None,'\\':None,'.*':None,'<img src=x onerror=alert(1)>':0,'   ':62,'ZZZ'*100:0,'PIZZA':17,'  tonno ':2,'ë':None}
+    pg.errs.clear(); cases={'(':None,'[':None,'\\':None,'.*':None,'<img src=x onerror=alert(1)>':0,'   ':N,'ZZZ'*100:0,'PIZZA':17,'  tonno ':2,'ë':None}
     got={q[:12]:srch(q) for q in cases}
     rec('Search','special characters / regex metachars / HTML in search do not throw',not [e for e in pg.errs if 'pageerror' in e],pg.errs[:2])
-    rec('Search','whitespace-only → all 62; junk → 0 results; "PIZZA" → pizza names',got['   ']==62 and got['ZZZZZZZZZZZZ']==0 and got['<img src=x o']==0 and srch('PIZZA')>=17,got)
+    rec('Search',f'whitespace-only → all {N}; junk → 0 results; "PIZZA" → pizza names',got['   ']==N and got['ZZZZZZZZZZZZ']==0 and got['<img src=x o']==0 and srch('PIZZA')>=17,got)
     rec('Search','HTML typed in search is not rendered as markup',pg.locator('#menuList img[src="x"]').count()==0 and pg.evaluate("window.__x")is None)
     pg.fill('#search',''); pg.wait_for_timeout(300)
     rec('Search','no-results state offers a way back ("clear search")',(srch('qqqq')==0) and pg.locator('#clearSearch').count()==1,pg.inner_text('#menuList')[:100])
@@ -112,7 +114,7 @@ with sync_playwright() as pw:
     # ---------- G. reduced motion ----------
     c=newctx(b,390,844,reduced_motion='reduce'); pg=mkpage(c); pg.goto(BASE); pg.wait_for_selector('#menuList .item'); pg.wait_for_timeout(400)
     run=pg.evaluate("document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity).length"); tr=pg.evaluate("[...document.querySelectorAll('*')].filter(e=>{const d=parseFloat(getComputedStyle(e).transitionDuration);return d>0.05}).length")
-    rec('A11y','prefers-reduced-motion: no infinite animations, transitions neutralised',run==0 and tr==0,(run,tr)); rec('A11y','reduced motion: all content visible (62 cards, hero, contact)',pg.locator('#menuList .item').count()==62 and pg.is_visible('h1')); c.close()
+    rec('A11y','prefers-reduced-motion: no infinite animations, transitions neutralised',run==0 and tr==0,(run,tr)); rec('A11y','reduced motion: all content visible (all cards, hero, contact)',pg.locator('#menuList .item').count()==N and pg.is_visible('h1')); c.close()
     # ---------- H. error states ----------
     c=newctx(b); c.route('**/data/menu.js*',lambda r:r.abort()); pg=mkpage(c); pg.goto(BASE); pg.wait_for_timeout(2500)
     t=pg.inner_text('#menuList'); rec('Errors','catalog fails to load → friendly message + Retry + WhatsApp/phone alternative, no blank page','nuk u ngarkua' in t and pg.locator('#retryMenu').count()==1 and 'WhatsApp' in t and '069 381 2566' in t,t[:150])
@@ -139,6 +141,7 @@ with sync_playwright() as pw:
     rec('SEO','canonical present',pg.get_attribute('link[rel=canonical]','href').startswith('https://subcoresolutions-cloud.github.io/Ha-dhe-Hesht-Website/'))
     hd=pg.eval_on_selector_all('h1,h2,h3','e=>e.map(x=>+x.tagName[1])'); jump=[(a,b2) for a,b2 in zip(hd,hd[1:]) if b2-a>1]; rec('A11y','heading levels never skip downward (h1→h2→h3)',not jump,jump)
     unl=pg.evaluate("[...document.querySelectorAll('input,textarea,select')].filter(e=>e.type!=='hidden'&&!e.labels?.length&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')).map(e=>e.id||e.name)"); rec('A11y','every form control on the page has a label',not unl,unl)
+    pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')"); pg.wait_for_timeout(800)
     imgs=pg.evaluate("[...document.images].map(i=>({s:i.src.split('/').pop(),alt:i.getAttribute('alt'),w:i.naturalWidth}))"); rec('A11y','all <img> have an alt attribute and decode',all(i['alt'] is not None and (i['w']>0) for i in imgs if True) ,imgs)
     svg=pg.evaluate("[...document.querySelectorAll('#menuList .media svg, #featuredList .media svg')].filter(s=>s.getAttribute('aria-hidden')!=='true'&&!s.getAttribute('aria-label')&&!s.querySelector('title')).length"); rec('A11y','product illustrations are hidden from screen readers or labelled',svg==0,svg)
     c.close()

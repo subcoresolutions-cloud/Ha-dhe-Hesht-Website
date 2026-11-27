@@ -19,11 +19,11 @@ window.HDH = {
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=FF9P%2BW6%20Vlor%C3%AB",
     instagramUrl: "https://www.instagram.com/hadhehesht/",
     instagramHandle: "@hadhehesht",
-    woltUrl: "https://wolt.com/sq/alb/vlora/restaurant/pizzeria-ha-dhe-hesht",
-    // Opening hours: confirmed by the owner on 15 Oct 2026 as 11:00–23:00 (days of the week not stated, so none are claimed).
-    // Older public listings disagreed (SE MENY showed 09:00–21:00); the owner's answer wins.
-    hours_sq: "Çdo ditë nga ora 11:00 deri në 23:00",
-    hours_en: "11:00–23:00",
+    woltUrl: "https://wolt.com/sq/alb/vlora/restaurant/pizzeria-ha-dhe-hesht",      // verified 27 Nov 2026
+    foodiniUrl: "https://foodini.al/res/pizzeria_ha_dhe_hesht",                     // verified 27 Nov 2026 ("Pizzeria Ha dhe Hesht", Vlorë)
+    // Opening hours: changed by the owner on 27 Nov 2026 to 12:00–22:00 (earlier 11:00–23:00).
+    hours_sq: "Çdo ditë nga ora 12:00 deri në 22:00",
+    hours_en: "Every day, 12:00–22:00",
     // Or a day-by-day list once confirmed, e.g. [{ days_sq:"E hënë – E diel", days_en:"Monday – Sunday", time:"11:00–23:00" }]. Overrides hours_sq/en when set.
     hoursList: null,
     // Optional contact details: leave null to hide them. Never add one that is not the business's own.
@@ -38,11 +38,11 @@ window.HDH = {
     payment_en: null,
     // About-us text (editable). Only state things you can stand behind; add a real story/photos when you have them.
     about_sq: [
-      "Ha dhe Hesht është pizzeri dhe bar në Vlorë, pranë kryqëzimit të Omonias. Në menu gjen pica, sanduiçe, pije freskuese dhe birra.",
+      "Ha dhe Hesht është pizzeri dhe bar në Vlorë, pranë kryqëzimit të Omonias. Në menu gjen pica, sanduiçe, pije freskuese dhe birra. Mund të na porosisni edhe në Wolt dhe Foodini!",
       "Emri e thotë vetë: kur pica është e mirë, fjalët teprojnë. Prandaj thënia jonë: “Pica pa fjalë, shije me zë!”. Disa nga artikujt e menusë mbajnë emrin e shtëpisë, si Pizza Ha & Hesht dhe Sanduiçi Ha & Hesht."
     ],
     about_en: [
-      "Ha dhe Hesht is a pizzeria and bar in Vlorë, near the Omonia intersection. The menu has pizza, sandwiches, soft drinks and beer.",
+      "Ha dhe Hesht is a pizzeria and bar in Vlorë, near the Omonia intersection. The menu has pizza, sandwiches, soft drinks and beer. You can also order from us through Wolt and Foodini!",
       "The name says it all: when the pizza is good, words are too much. Hence our line: “Speechless pizza, flavor that speaks!”. A few menu items carry the house name, like the Ha & Hesht pizza and sandwich."
     ]
   },

@@ -2,6 +2,8 @@
 # Expected amounts are computed independently from data/menu.js (never read back from the page).
 import os,re,json,urllib.parse
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 def check(n,ok,i=''):
@@ -97,7 +99,7 @@ with sync_playwright() as pw:
         n=int(pg.inner_text('#cartCount'))
         if k=='mixed':
             check('storage mixed: valid lines merged (3+2 pizzas), junk dropped, client "price" ignored', n==5 and money(500*5) in T(pg,'#mobileCartTotal'), (n,T(pg,'#mobileCartTotal')))
-        else: check(f'storage {k}: menu still renders, cart empty', n==0 and pg.locator('#menuList .item').count()==62)
+        else: check(f'storage {k}: menu still renders, cart empty', n==0 and pg.locator('#menuList .item').count()==N)
         check(f'storage {k}: no uncaught errors', not [e for e in errs if 'Failed to load' not in e], errs[:2]); ctx.close()
     # ---- unavailable product saved in cart
     body=menu.replace('"id": "p-calzone"','"id": "p-calzone"')

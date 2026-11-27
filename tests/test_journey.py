@@ -1,6 +1,8 @@
 # End-to-end customer journey + link/button audit. Prices are recomputed independently from data/menu.js.
 import os,re,json,urllib.parse
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 import tempfile; SHOTS=os.environ.get('SHOT_DIR') or tempfile.mkdtemp(prefix='hdh_shots_')
@@ -17,7 +19,7 @@ with sync_playwright() as pw:
         pg=ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
         pg.goto(BASE); pg.wait_for_selector('#menuList .item')
         # --- all menu cards come from the catalog ---
-        shown=pg.eval_on_selector_all('#menuList .item','e=>e.map(x=>x.dataset.id)'); check(f'{label}: every menu card is a catalog product, none missing', set(shown)==set(P) and len(shown)==62, (len(shown)))
+        shown=pg.eval_on_selector_all('#menuList .item','e=>e.map(x=>x.dataset.id)'); check(f'{label}: every menu card is a catalog product, none missing', set(shown)==set(P) and len(shown)==N, (len(shown)))
         # --- homepage -> featured product (same catalog) ---
         feat=pg.eval_on_selector_all('#featuredList .item','e=>e.map(x=>x.dataset.id)'); check(f'{label}: featured items exist in catalog', feat and all(f in P for f in feat), feat)
         fid=feat[0]; pg.click(f'#featuredList .item[data-id="{fid}"] [data-act=add]')
@@ -77,8 +79,8 @@ with sync_playwright() as pw:
     bad=[l for l in links if l[0] in ('#','') ]; check('no placeholder href="#" links left', not bad, bad)
     anch=[l[0] for l in links if l[0].startswith('#') and len(l[0])>1]; missing=[a for a in anch if not pg.evaluate(f'!!document.getElementById("{a[1:]}")')]; check('every #anchor link has a target', not missing, missing)
     ext=sorted(set(l[0] for l in links if l[0].startswith('http'))); print('  external links:',ext)
-    allowed=lambda u: u.startswith('https://wa.me/355693812566') or u.startswith('https://www.instagram.com/hadhehesht') or u.startswith('https://wolt.com/') or u.startswith('https://www.google.com/maps/')
-    check('external links limited to WhatsApp (correct number), Instagram, Wolt, Maps', all(allowed(u) for u in ext), ext)
+    allowed=lambda u: u.startswith('https://wa.me/355693812566') or u.startswith('https://www.instagram.com/hadhehesht') or u.startswith('https://wolt.com/') or u=='https://foodini.al/res/pizzeria_ha_dhe_hesht' or u.startswith('https://www.google.com/maps/')
+    check('external links limited to WhatsApp (correct number), Instagram, Wolt, Foodini, Maps', all(allowed(u) for u in ext), ext)
     check('tel links use the business number', set(l[0] for l in links if l[0].startswith('tel:'))=={'tel:+355693812566'}, [l[0] for l in links if l[0].startswith('tel:')])
     check('every external link opens safely (rel=noopener)', pg.evaluate('[...document.querySelectorAll("a[target=_blank]")].every(a=>/noopener/.test(a.rel))'))
     # nav links scroll to their sections

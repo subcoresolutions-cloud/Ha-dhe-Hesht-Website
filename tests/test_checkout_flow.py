@@ -1,6 +1,8 @@
 import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import json,re,urllib.parse
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766')
 menu=open(ROOT+'data/menu.js',encoding='utf-8').read()
@@ -30,7 +32,7 @@ with sync_playwright() as p:
     pg.click('.item[data-id=p-margherita] [data-act=opts]'); pg.check('input[value=m]'); pg.click('#optAdd')   # 600
     pg.click('.item[data-id=p-pizza-napoli] [data-act=add]'); pg.click('.item[data-id=p-pizza-napoli] [data-act=inc]')   # 700*2
     pg.click('.item[data-id=d-coca-cola] [data-act=add]'); pg.click('.item[data-id=b-heineken] [data-act=add]')
-    exp=1050+600+1400+180+300
+    exp=1050+600+1400+price('d-coca-cola')+price('b-heineken')
     check('badge count', pg.inner_text('#cartCount')=='6', pg.inner_text('#cartCount'))
     check('mobile bar total = expected', num(pg.inner_text('#mobileCartTotal'))==exp, pg.inner_text('#mobileCartTotal'))
     pg.click('#mobileCartBtn'); pg.wait_for_timeout(250)

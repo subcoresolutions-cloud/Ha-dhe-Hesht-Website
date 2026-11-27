@@ -1,6 +1,8 @@
 import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 import json,re,urllib.parse
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); ROOT=ROOT+''
 res=[]; fails=[]
@@ -60,12 +62,12 @@ with sync_playwright() as p:
     ctx.close()
     # ---------- C. browse / search / cart math ----------
     ctx,pg,L=mk(b,1280,900); pg.goto(BASE); pg.wait_for_selector('#menuList .item')
-    total_items=pg.locator('#menuList .item').count(); check('menu shows 62 items', total_items==62, total_items)
+    total_items=pg.locator('#menuList .item').count(); check(f'menu shows {N} items (catalog)', total_items==N, total_items)
     tabs=pg.locator('#tabs .tab').count(); check('tabs: all + 4 categories', tabs==5, tabs)
     counts=[]
     for i in range(1,5):
         pg.click(f'#tabs .tab >> nth={i}'); counts.append(pg.locator('#menuList .item').count())
-    check('category counts 17/18/20/7', counts==[17,18,20,7], counts)
+    check(f'category counts match catalog {COUNTS}', counts==COUNTS, counts)
     pg.click('#tabs .tab >> nth=0')
     pg.fill('#search','heineken'); pg.wait_for_timeout(300); check('search finds Heineken', pg.locator('#menuList .item').count()>=1 and 'Heineken' in pg.inner_text('#menuList'))
     pg.fill('#search','pica'); pg.wait_for_timeout(300); n1=pg.locator('#menuList .item').count(); check('search "pica" (accent-insensitive) returns pizzas', n1>=10, n1)
@@ -114,7 +116,7 @@ with sync_playwright() as p:
     for _ in range(3): pg.click('[data-a=inc]')
     pg.click('#toStep2'); pg.click('#toStep3'); pg.wait_for_selector('#waSend')
     m=urllib.parse.unquote(pg.get_attribute('#waSend','href').split('?text=')[1]); sub=int(re.search(r'Subtotal: ([\d.]+)',m).group(1).replace('.','')); tot=int(re.search(r'TOTAL: ([\d.]+)',m).group(1).replace('.',''))
-    check('delivery: subtotal + 200 fee = total (message)', 'Delivery fee: 200 ALL' in m and tot==sub+200 and sub==1200, (sub,tot)); 
+    check('delivery: subtotal + 200 fee = total (message)', 'Delivery fee: 200 ALL' in m and tot==sub+200 and sub==4*price('b-heineken'), (sub,tot)); 
     check('screen total == message total', f'{tot:,}'.replace(',','.')+' ALL' in pg.inner_text('#drawerFoot')); ctx.close()
     # ---------- E. static a11y / SEO ----------
     ctx,pg,L=mk(b,1280,900); pg.goto(BASE); pg.wait_for_selector('#menuList .item'); pg.click('.item >> nth=0 >> [data-act=add]'); pg.click('#cartBtn'); pg.click('#toStep2'); pg.keyboard.press('Escape')

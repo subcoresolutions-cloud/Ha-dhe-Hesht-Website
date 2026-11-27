@@ -28,20 +28,26 @@ console.log('Comparison with research');
 const rp = process.argv[2] || [path.join(root, 'menu_and_business_data.json'), path.join(root, 'ha_dhe_hesht_website_research', 'ha_dhe_hesht_research', 'menu_and_business_data.json')].find(fs.existsSync);
 if (!rp || !fs.existsSync(rp)) warn('research JSON not found – skipped (pass its path as an argument)');
 else {
-  const R = JSON.parse(fs.readFileSync(rp, 'utf8')), rm = R.menu;
-  if (rm.length !== M.products.length) err(`research has ${rm.length} items, catalog has ${M.products.length}`);
+  const R = JSON.parse(fs.readFileSync(rp, 'utf8'));
+  // owner-approved changes made after the research (data/owner-updates.json)
+  let rm = R.menu.map(r => Object.assign({}, r)); const up = path.join(root, 'data', 'owner-updates.json');
+  if (fs.existsSync(up)) JSON.parse(fs.readFileSync(up, 'utf8')).updates.forEach(u => {
+    if (u.remove) { const n = rm.length; rm = rm.filter(r => r.name !== u.remove); if (rm.length === n) err('owner update: nothing to remove named ' + u.remove); }
+    if (u.match) { const r = rm.find(x => x.name === u.match); if (!r) err('owner update: no item named ' + u.match); else Object.assign(r, u.set); }
+    if (u.add) rm.push(u.add);
+  });
+  if (rm.length !== M.products.length) err(`expected ${rm.length} items (research + owner updates), catalog has ${M.products.length}`);
   rm.forEach((r, i) => {
     const p = M.products[i]; if (!p) return;
-    if (p.source_name !== r.name) err(`#${i + 1} name differs: "${p.source_name}" vs research "${r.name}"`);
-    if (p.price !== r.price_all) err(`#${i + 1} ${r.name}: price ${p.price} vs research ${r.price_all}`);
-    if (p.category !== r.category) err(`#${i + 1} ${r.name}: category ${p.category} vs research ${r.category}`);
+    if (p.source_name !== r.name) err(`#${i + 1} name differs: "${p.source_name}" vs expected "${r.name}"`);
+    if (p.price !== r.price_all) err(`#${i + 1} ${r.name}: price ${p.price} vs expected ${r.price_all}`);
+    if (p.category !== r.category) err(`#${i + 1} ${r.name}: category ${p.category} vs expected ${r.category}`);
     const clean = r.name.replace('🌶️', '').replace(/\s+/g, ' ').trim(), parts = clean.split(' / ');
     if (p.name.sq !== parts[0] || p.name.en !== (parts[1] || parts[0])) err(`#${i + 1} displayed names do not match source_name`);
     if (!!p.spicy !== r.name.includes('🌶️')) err(`#${i + 1} ${r.name}: spicy flag mismatch`);
   });
-  const per = {}; M.products.forEach(p => per[p.category] = (per[p.category] || 0) + 1);
-  const rper = R.menu_summary.counts_by_category;
-  Object.keys(rper).forEach(k => { if (per[k] !== rper[k]) err(`category ${k}: ${per[k]} products vs research ${rper[k]}`); });
+  const per = {}, rper = {}; M.products.forEach(p => per[p.category] = (per[p.category] || 0) + 1); rm.forEach(r => rper[r.category] = (rper[r.category] || 0) + 1);
+  Object.keys(rper).forEach(k => { if (per[k] !== rper[k]) err(`category ${k}: ${per[k]} products vs expected ${rper[k]}`); });
   console.log(`  compared ${rm.length} research items with the catalog (name, price, category, spicy flag)`);
 }
 

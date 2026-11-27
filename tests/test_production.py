@@ -3,6 +3,8 @@
 # project site does (under the repo path, NO custom headers, 404.html for unknown paths) and checks the site there.
 import os,re,sys,json,subprocess,tempfile,threading,http.server,mimetypes,urllib.parse,shutil
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 REPO='Ha-dhe-Hesht-Website'; PFX='/'+REPO+'/'; res=[]
 def check(n,ok,i=''):
@@ -46,7 +48,7 @@ with sync_playwright() as pw:
     wrong=[x for x in mine if any(x[0].split('?')[0].endswith(e) and t not in x[2] for e,t in ctmap.items())]
     check('JS/CSS/JPG served with correct MIME types (no blank-page/MIME errors)', not wrong, wrong)
     kinds=sorted({x[0].split('?')[0].rsplit('/',1)[-1] for x in mine}); print('  loaded:',', '.join(kinds))
-    check('catalog loaded: 62 items, 6 featured, logo decoded', pg.locator('#menuList .item').count()==62 and pg.locator('#featuredList .item:not(.skeleton)').count()==6 and pg.evaluate("[...document.images].filter(i=>i.complete&&i.src).every(i=>i.naturalWidth>0||i.loading==='lazy')"))
+    check(f'catalog loaded: {N} items, 6 featured, logo decoded', pg.locator('#menuList .item').count()==N and pg.locator('#featuredList .item:not(.skeleton)').count()==6 and pg.evaluate("[...document.images].filter(i=>i.complete&&i.src).every(i=>i.naturalWidth>0||i.loading==='lazy')"))
     check('no console errors/warnings and no uncaught exceptions', not errs, errs[:3])
     check('canonical/og tags point to the production URL', pg.get_attribute('link[rel=canonical]','href')=='https://subcoresolutions-cloud.github.io/'+REPO+'/' and pg.get_attribute('meta[property="og:image"]','content').startswith('https://subcoresolutions-cloud.github.io/'+REPO+'/assets/'))
     # CSP delivered by the meta tag only (GitHub Pages sends no CSP header)
@@ -56,7 +58,7 @@ with sync_playwright() as pw:
     check('meta CSP blocks an injected inline script', pg.evaluate("window.__pwn")is None and pg.evaluate("(window.__v||[]).length")>=1)
     # direct navigation / refresh on every relevant address
     for label,u in [('index.html',URL+'index.html'),('hash #menu',URL+'#menu'),('hash #kontakt',URL+'#kontakt'),('query string',URL+'?utm_source=qr&x=%C3%AB')]:
-        pg.goto('about:blank'); r=pg.goto(u); pg.wait_for_selector('#menuList .item'); check(f'direct navigation: {label} -> 200 and menu renders', r.status==200 and pg.locator('#menuList .item').count()==62)
+        pg.goto('about:blank'); r=pg.goto(u); pg.wait_for_selector('#menuList .item'); check(f'direct navigation: {label} -> 200 and menu renders', r.status==200 and pg.locator('#menuList .item').count()==N)
     pg.goto(URL+'#menu'); pg.wait_for_selector('#menuList .item'); pg.wait_for_timeout(800); pg.reload(); pg.wait_for_selector('#menuList .item'); pg.wait_for_timeout(800); info=pg.evaluate("[location.hash,document.querySelector('#menu').getBoundingClientRect().top,scrollY]"); check('refresh on #menu keeps the page working and scrolls to the menu', info[0]=='#menu' and abs(info[1])<400, info)
     # unknown addresses -> 404.html (project-site behaviour), self-contained and with working links
     for u in [URL+'does-not-exist',URL+'menu/pica/margherita',URL+'assets/missing.jpg']:

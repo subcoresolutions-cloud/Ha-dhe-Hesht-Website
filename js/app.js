@@ -61,7 +61,7 @@
       loading: 'Po ngarkohet menuja…', errT: 'Menuja nuk u ngarkua', errP: 'Provo përsëri ose na kontakto direkt për të porositur.', retry: 'Provo përsëri', callUs: 'Telefono',
       emptyMenuT: 'Menuja po përditësohet', emptyMenuP: 'Menuja nuk është e disponueshme tani. Na kontakto për të porositur.', clearSearch: 'Pastro kërkimin',
       cartUpdated: 'Disa artikuj u hoqën nga shporta sepse nuk disponohen më.',
-      from: 'nga', woltNote: 'Mund të na porosisni edhe në Wolt.', pickupNote: 'Për marrje në lokal, dërgo porosinë paraprakisht në WhatsApp.'
+      from: 'nga', woltNote: 'Mund të na porosisni edhe në Wolt dhe Foodini.', pickupNote: 'Për marrje në lokal, dërgo porosinë paraprakisht në WhatsApp.'
     },
     en: {
       add: 'Add', addTail: 'to cart', choose: 'Choose', added: 'Added to cart: ', removed: 'Removed: ', inCart: 'in cart',
@@ -99,7 +99,7 @@
       loading: 'Loading the menu…', errT: 'The menu could not be loaded', errP: 'Try again or contact us directly to order.', retry: 'Try again', callUs: 'Call',
       emptyMenuT: 'The menu is being updated', emptyMenuP: 'The menu is not available right now. Contact us to order.', clearSearch: 'Clear search',
       cartUpdated: 'Some items were removed from your cart because they are no longer available.',
-      from: 'from', woltNote: 'You can also order from us on Wolt.', pickupNote: 'For pickup, send your order ahead on WhatsApp.'
+      from: 'from', woltNote: 'You can also order from us on Wolt and Foodini.', pickupNote: 'For pickup, send your order ahead on WhatsApp.'
     }
   };
   // The order message that goes to the business is always written in Albanian.
@@ -134,7 +134,7 @@
   function bindBusiness() {
     var vals = { phoneDisplay: B.phoneDisplay, plusCode: B.plusCode, instagramHandle: B.instagramHandle };
     $$('[data-bind]').forEach(function (e) { var k = e.dataset.bind; if (vals[k] != null) e.textContent = vals[k]; });
-    var hrefs = { tel: 'tel:+' + waDigits(B.phoneInternational || B.whatsappNumber), wa: WA_OK ? 'https://wa.me/' + WA_NUMBER : '', maps: B.mapsUrl, instagram: B.instagramUrl, wolt: B.woltUrl };
+    var hrefs = { tel: 'tel:+' + waDigits(B.phoneInternational || B.whatsappNumber), wa: WA_OK ? 'https://wa.me/' + WA_NUMBER : '', maps: B.mapsUrl, instagram: B.instagramUrl, wolt: B.woltUrl, foodini: B.foodiniUrl };
     $$('[data-bind-href]').forEach(function (e) {
       var u = hrefs[e.dataset.bindHref];
       if (u) e.setAttribute('href', u); else e.hidden = true;
@@ -195,7 +195,7 @@
     catalogState = 'loading'; renderAll();
     if (menuScript) menuScript.remove(); try { delete window.HDH_MENU; } catch (e) { window.HDH_MENU = undefined; }
     var sc = document.createElement('script'), finished = false;
-    var ASSET_V = '202610150110';   // set by tools/bump-version.sh (cache busting)
+    var ASSET_V = '202611272019';   // set by tools/bump-version.sh (cache busting)
     sc.src = 'data/menu.js?v=' + (retryCount ? Date.now() : ASSET_V); menuScript = sc;
     function fail(why) { if (finished) return; finished = true; clearTimeout(timer); console.error('[menu] could not load catalog:', why); catalogState = 'error'; renderAll(); }
     var timer = setTimeout(function () { fail('timeout'); }, 10000);
@@ -708,7 +708,7 @@
     $('#introText').textContent = t('intro');
     $('#aboutText').innerHTML = (B['about_' + lang] || B.about_sq || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
     $('#footTagline').textContent = lang === 'en' ? B.tagline_en : B.tagline_sq;
-    var note = []; if (O.delivery.enabled) note.push(pick(O.delivery, 'note')); if (O.pickup.enabled) note.push(t('pickupNote')); if (B.woltUrl) note.push(t('woltNote'));
+    var note = []; if (O.delivery.enabled) note.push(pick(O.delivery, 'note')); if (O.pickup.enabled) note.push(t('pickupNote')); if (B.woltUrl || B.foodiniUrl) note.push(t('woltNote'));
     $('#svcNote').textContent = note.join(' ');
     /* while the catalog is still loading keep the placeholder cards from index.html (no empty section, no layout shift) */
     if (catalogState === 'loading') { renderBusiness(); return; }
@@ -729,12 +729,12 @@
       whereT: 'Ku të gjejmë', near: 'Pranë', dirs: 'Merr udhëzimet', code: 'Kodi i hartës', hoursT: 'Orari i punës', hoursNone: 'Orari do të konfirmohet. Na telefono ose na shkruaj në WhatsApp për të ditur nëse jemi të hapur.',
       catT: 'Çfarë ofrojmë', seeMenu: 'Shiko menunë', svcT: 'Si mund të porosisësh', svcWeb: 'Porosit nga kjo faqe: shto artikujt në shportë dhe dërgoje porosinë në WhatsApp.',
       pickup: 'Marrje në lokal', pickupP: 'Dërgo porosinë paraprakisht në WhatsApp dhe merre në lokal.', delivery: 'Dërgesë', fee: 'Tarifa e dërgesës', min: 'Porosia minimale', area: 'Zona e dërgesës',
-      wolt: 'Porosit edhe në Wolt', payT: 'Mënyrat e pagesës', onlineT: 'Në rrjete', ig: 'Instagram', new_tab: ' (hapet në skedë të re)', mapT: 'Harta e vendndodhjes', items: 'artikuj' },
+      wolt: 'Porosit në Wolt', foodini: 'Porosit në Foodini', payT: 'Mënyrat e pagesës', onlineT: 'Në rrjete', ig: 'Instagram', new_tab: ' (hapet në skedë të re)', mapT: 'Harta e vendndodhjes', items: 'artikuj' },
     en: { call: 'Call', wa: 'Message on WhatsApp', phoneT: 'Phone & WhatsApp', phoneP: 'Call or message us with questions, orders and confirmations.', emailT: 'Email',
       whereT: 'Where to find us', near: 'Near', dirs: 'Get directions', code: 'Map code', hoursT: 'Opening hours', hoursNone: 'Opening hours are being confirmed. Call or message us on WhatsApp to check whether we are open.',
       catT: 'What we serve', seeMenu: 'See the menu', svcT: 'How to order', svcWeb: 'Order on this website: add items to your cart and send the order on WhatsApp.',
       pickup: 'Pickup', pickupP: 'Send your order ahead on WhatsApp and collect it at the pizzeria.', delivery: 'Delivery', fee: 'Delivery fee', min: 'Minimum order', area: 'Delivery area',
-      wolt: 'Also order on Wolt', payT: 'Payment methods', onlineT: 'Online', ig: 'Instagram', new_tab: ' (opens in a new tab)', mapT: 'Location map', items: 'items' }
+      wolt: 'Order on Wolt', foodini: 'Order on Foodini', payT: 'Payment methods', onlineT: 'Online', ig: 'Instagram', new_tab: ' (opens in a new tab)', mapT: 'Location map', items: 'items' }
   };
   function renderBusiness() {
     var g = $('#bizGrid'); if (!g) return;
@@ -777,7 +777,7 @@
       sv += dv + '</li>';
     }
     var pay = pick(B, 'payment'); if (pay) sv += '<li><strong>' + esc(z.payT) + ':</strong> ' + esc(pay) + '</li>';
-    c.push('<article class="card"><h3>' + esc(z.svcT) + '</h3><ul class="svc-list">' + sv + '</ul>' + (B.woltUrl ? '<div class="actions"><a class="btn btn-outline btn-sm" href="' + esc(B.woltUrl) + '"' + ext + '>' + esc(z.wolt) + sr + '</a></div>' : '') + '</article>');
+    c.push('<article class="card"><h3>' + esc(z.svcT) + '</h3><ul class="svc-list">' + sv + '</ul>' + ((B.woltUrl || B.foodiniUrl) ? '<div class="actions">' + (B.woltUrl ? '<a class="btn btn-platform btn-wolt btn-sm" href="' + esc(B.woltUrl) + '"' + ext + '>' + esc(z.wolt) + sr + '</a>' : '') + (B.foodiniUrl ? '<a class="btn btn-platform btn-foodini btn-sm" href="' + esc(B.foodiniUrl) + '"' + ext + '>' + esc(z.foodini) + sr + '</a>' : '') + '</div>' : '') + '</article>');
     // 6 social
     if (B.instagramUrl) c.push('<article class="card"><h3>' + esc(z.onlineT) + '</h3><p>' + esc(B.instagramHandle || '') + '</p><div class="actions"><a class="btn btn-outline btn-sm" href="' + esc(B.instagramUrl) + '"' + ext + '>' + esc(z.ig) + sr + '</a></div></article>');
     g.innerHTML = c.join('');

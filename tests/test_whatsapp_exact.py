@@ -2,6 +2,8 @@
 # (never read back from the page), then compared character for character with what the page puts into the wa.me link.
 import os,re,json,urllib.parse
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 def check(n,ok,i=''):
@@ -25,7 +27,7 @@ def expected(kind):
     L=['NEW ORDER — HA DHE HESHT',f'Customer: {NAME}',f'Phone: {PHONE}','Order type: '+('Delivery' if kind=='delivery' else 'Pickup')]
     if kind=='delivery': L+=['Address: '+one(ADDR),'Location details: '+one(LOC)]
     L.append('ORDER ITEMS')
-    items=[('p-margherita',1,900+100,'E madhe, + Djathë shtesë — '+INOTE),('p-pizza-napoli',2,700,None),('d-coca-cola',3,180,None),('b-heineken',1,300,None)]
+    items=[('p-margherita',1,900+100,'E madhe, + Djathë shtesë — '+INOTE),('p-pizza-napoli',2,700,None),('d-coca-cola',3,180,None),('b-heineken',1,price('b-heineken'),None)]
     for i,q,u,opt in items:
         L+= [f'{nm(i)} × {q}',f'Unit price: {money(u)}',f'Item total: {money(u*q)}']; sub+=u*q
         if opt: L.append('Options/notes: '+opt)

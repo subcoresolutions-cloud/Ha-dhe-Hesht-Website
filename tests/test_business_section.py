@@ -15,7 +15,7 @@ with sync_playwright() as p:
             check('tel link', pg.locator('#kontakt a[href="tel:+355693812566"]').count()>=2)
             check('wa link', pg.locator('#kontakt a[href="https://wa.me/355693812566"]').count()>=1)
             check('instagram', pg.locator('#kontakt a[href="https://www.instagram.com/hadhehesht/"]').count()==1)
-            check('hours = owner-confirmed 11:00–23:00, no conflicting 09:00–21:00', '11:00 deri në 23:00' in txt and '09:00' not in txt and 'konfirmohet. Na telefono' not in txt)
+            check('hours = owner update 27 Nov 2026: 12:00–22:00, no old 11:00–23:00', '12:00 deri në 22:00' in txt and '11:00' not in txt and '23:00' not in txt and 'konfirmohet. Na telefono' not in txt)
             check('no embed, no email', pg.locator('iframe').count()==0 and 'Email' not in txt)
             check('delivery: confirmed minimum 400 ALL shown, fee/area still "confirmed on WhatsApp"', 'konfirmohen nga pizzeria' in txt and '400 ALL' in pg.inner_text('#bizGrid .svc-list') and txt.count('ALL')>=1 and 'Tarifa e dërgesës:' not in pg.inner_text('#bizGrid .svc-list'))
             check('categories chips', pg.locator('.chip-btn').count()==4)

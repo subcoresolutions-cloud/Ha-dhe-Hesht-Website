@@ -2,6 +2,8 @@
 # between menu card -> cart -> checkout -> WhatsApp message. Expected prices are read from data/menu.js (single source).
 import os,json,urllib.parse,re,tempfile
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from catalog import N, COUNTS, price
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:%s/index.html'%os.environ.get('PORT','8766'); res=[]
 def check(n,ok,i=''):
@@ -16,14 +18,14 @@ with sync_playwright() as pw:
     pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     pg.goto(BASE); pg.wait_for_selector('#menuList .item')
     ids=lambda: pg.eval_on_selector_all('#menuList .item','e=>e.map(x=>x.dataset.id)')
-    check('catalog: 62 unique products, ids unique', len(P)==62 and len(M['products'])==62)
+    check(f'catalog: {N} unique products, ids unique', len(P)==N and len(M['products'])==N)
     check('catalog: every price is a positive whole number', all(isinstance(p['price'],int) and p['price']>0 for p in P.values()))
     check('catalog: every product available and shown', set(ids())==set(P))
     # category filters
     for c in cats:
         pg.click(f'#tabs .tab[data-cat="{c}"]'); pg.wait_for_timeout(150)
         check(f'filter {c}: exactly its products', set(ids())=={i for i,p in P.items() if p['category']==c} and len(ids())>0)
-    pg.click('#tabs .tab[data-cat="all"]'); pg.wait_for_timeout(150); check('filter all restores 62', len(ids())==62)
+    pg.click('#tabs .tab[data-cat="all"]'); pg.wait_for_timeout(150); check(f'filter all restores {N}', len(ids())==N)
     # search
     def search(q):
         pg.fill('#search',q); pg.wait_for_timeout(300); return ids()
@@ -33,7 +35,7 @@ with sync_playwright() as pw:
     check('search by Albanian ingredient "gorgonzola"', {'p-pizza-eat-shut-up','s-eat-shut-up-sandwich'}<=set(search('gorgonzola')))
     check('search ignores accents ("kercudha"->mushrooms)', 'p-omonia-pizza' in search('kerpudha') )
     check('search with no match shows 0 cards', search('zzzzqq')==[])
-    pg.fill('#search',''); pg.wait_for_timeout(250); check('clearing search restores 62', len(ids())==62)
+    pg.fill('#search',''); pg.wait_for_timeout(250); check(f'clearing search restores {N}', len(ids())==N)
     # price formatting on cards equals catalog
     bad=[]
     for i,p in P.items():
