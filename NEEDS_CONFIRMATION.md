@@ -51,3 +51,4 @@ Unreadable on the photo (glare), left out until confirmed:
 - Crepe Dubai: first word before "pistakio".
 Not on the menu photos: Antipasti. "Krijo krepin tënd" has no price, so it is not orderable.
 Fanta Orange photo is very small (266 px); a larger one would look sharper.
+Drink photos added 28 Nov: Ivi Limon, Lemon Soda, Orange Soda, Pepsi, Red Bull, Spring, Tonic, Moretti. Not used: "ivi kajsi.jpg" shows Ivi Portokall (orange), not Kajsi. Still without photo: Ivi Kajsi, Lipton Lemon, Dragon. The Pepsi photo is regular Pepsi while the menu item is Pepsi Max.
