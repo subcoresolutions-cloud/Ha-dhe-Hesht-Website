@@ -63,3 +63,11 @@ Project suite 366 checks + independent audit `tests/qa_audit.py` 132 checks (12 
 Defects found and fixed: footer "Privacy notice" tap target 24px → 44px; checkout footer took ~50% of a 320x568 screen → compacted on short screens; no-JS notice clarified.
 Not tested: real phones, Safari/Firefox, screen readers, axe-core/Lighthouse (package registries unreachable from the test environment), a real WhatsApp delivery, availability of external links (Instagram, Wolt, Google Maps).
 Launch blockers (owner side) are listed in NEEDS_CONFIRMATION.md and in the final QA report.
+
+
+## Final release (29 Nov 2026)
+- Every one of the 127 menu items has a picture (owner photos, the pizzeria's Wolt photos, owner logos, free Unsplash photos for smoothies and juices).
+- Contact: Google Maps embed, Get directions, Open in Google Maps, Rate us on Google (place ChIJZwLfhjYzRRMRlbZfJTFnk1s, verified live).
+- New tests/test_full_audit.py clicks every link, button, tab, tile, chip, all 127 add buttons and the whole cart/WhatsApp flow (70 checks).
+- Full suite: 479 checks pass (run_all.sh), plus tests/qa_audit.py 132/132 across 12 screen sizes.
+- Fixed: Home/logo links now scroll to the top; footer delivery text says 300 ALL.
