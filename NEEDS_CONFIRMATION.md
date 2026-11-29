@@ -52,3 +52,8 @@ Unreadable on the photo (glare), left out until confirmed:
 Not on the menu photos: Antipasti. "Krijo krepin tënd" has no price, so it is not orderable.
 Fanta Orange photo is very small (266 px); a larger one would look sharper.
 Drink photos added 28 Nov: Ivi Limon, Lemon Soda, Orange Soda, Pepsi, Red Bull, Spring, Tonic, Moretti. Not used: "ivi kajsi.jpg" shows Ivi Portokall (orange), not Kajsi. Still without photo: Ivi Kajsi, Lipton Lemon, Dragon. The Pepsi photo is regular Pepsi while the menu item is Pepsi Max.
+
+## Photos added 29 Nov 2026
+- Soft drinks: the pizzeria's own product photos from its Wolt page (saved by the owner), for all 19 drinks Wolt lists. Lipton Lemon is not on Wolt and still has no photo.
+- Mix & sallata (8 items): the owner's platter photo.
+- Smoothies: free photos from Unsplash (Unsplash License), picked by flavour colour: unsplash.com/photos/kxW731QLajM, KlVIYmGVRQ8, pPhN8HFzkDE, 3OV0ft7mG_o, JfWhrxbmF-U, O39Vx5yPaD4. They show a typical smoothie of that flavour, not the pizzeria's own.
