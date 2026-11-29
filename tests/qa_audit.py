@@ -20,7 +20,8 @@ def newctx(b,w=390,h=844,**k):
 def mkpage(c):
     pg=c.new_page(); pg.errs=[]; pg.reqs=[]
     pg.on('pageerror',lambda e:pg.errs.append('pageerror:'+str(e))); pg.on('console',lambda m:pg.errs.append(m.type+':'+m.text) if m.type in('error','warning') else None)
-    pg.on('requestfailed',lambda r:pg.errs.append('reqfail:'+r.url)); pg.on('request',lambda r:pg.reqs.append(r.url)); return pg
+    # the one allowed third party is the pizzeria's Google Maps embed (offline in the test sandbox, so its failure is ignored)
+    pg.on('requestfailed',lambda r:None if r.url.startswith('https://www.google.com/maps?q=Bar+Pizzeri+Ha+dhe+Hesht') else pg.errs.append('reqfail:'+r.url)); pg.on('request',lambda r:pg.reqs.append(r.url)); return pg
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     # ---------- A. links ----------
@@ -56,8 +57,8 @@ with sync_playwright() as pw:
     pg.fill('#search',''); pg.wait_for_timeout(300)
     # ---------- D. console/network on load, requests third-party? ----------
     pg.goto(BASE); pg.wait_for_selector('#menuList .item'); pg.wait_for_timeout(500)
-    ok3=[r for r in pg.reqs if not r.startswith('http://127.0.0.1:8800')]
-    rec('Prod','page load makes only same-origin requests (no CDN, analytics, fonts, trackers)',not ok3,ok3); rec('Prod','no console errors/warnings/failed requests on load',not pg.errs,pg.errs[:3])
+    ok3=[r for r in pg.reqs if not r.startswith('http://127.0.0.1:8800') and not r.startswith('https://www.google.com/maps?q=Bar+Pizzeri+Ha+dhe+Hesht')]
+    rec('Prod','page load makes only same-origin requests, plus the Google Maps embed of the pizzeria (no CDN, analytics, fonts, trackers)',not ok3,ok3); rec('Prod','no console errors/warnings/failed requests on load',not pg.errs,pg.errs[:3])
     cks=c.cookies(); rec('Privacy','no cookies set',not cks,cks)
     ls=pg.evaluate("Object.fromEntries(Object.entries(localStorage))"); rec('Privacy','localStorage on first visit holds only an empty cart (no tracking id, no personal data)',ls in ({},{'hdh_cart_v1':'[]'}),ls)
     c.close()
@@ -136,7 +137,7 @@ with sync_playwright() as pw:
     pg.reload(); pg.wait_for_selector('#menuList .item'); rec('i18n','language choice survives refresh',pg.get_attribute('html','lang')=='en')
     pg.click('#langBtn'); 
     ld=json.loads(pg.inner_text('script[type="application/ld+json"]') if False else pg.evaluate("document.querySelector('script[type=\"application/ld+json\"]').textContent"))
-    rec('SEO','JSON-LD valid; name/phone/city/Instagram match business data; no invented address, hours or rating',ld['name']=='Ha dhe Hesht' and ld['telephone']=='+355693812566' and ld['address']['addressLocality']=='Vlorë' and ld['sameAs']==['https://www.instagram.com/hadhehesht/'] and not any(k in ld for k in('openingHours','aggregateRating','priceRange','geo','streetAddress')),ld)
+    rec('SEO','JSON-LD valid; name/phone/city/Instagram match business data; hours = owner 12-22, geo = Google place; no invented address or rating',ld['name']=='Ha dhe Hesht' and ld['telephone']=='+355693812566' and ld['address']['addressLocality']=='Vlorë' and ld['sameAs']==['https://www.instagram.com/hadhehesht/'] and not any(k in ld for k in('aggregateRating','priceRange','streetAddress')) and ld.get('openingHours')=='Mo-Su 12:00-22:00' and ld['geo']['latitude']==40.4698534,ld)
     og={k:pg.get_attribute(f'meta[property="og:{k}"]','content') for k in('title','description','url','image','type')}; rec('SEO','Open Graph complete with absolute URLs',all(og.values()) and og['url'].startswith('https://') and og['image'].startswith('https://'),og)
     rec('SEO','canonical present',pg.get_attribute('link[rel=canonical]','href').startswith('https://subcoresolutions-cloud.github.io/Ha-dhe-Hesht-Website/'))
     hd=pg.eval_on_selector_all('h1,h2,h3','e=>e.map(x=>+x.tagName[1])'); jump=[(a,b2) for a,b2 in zip(hd,hd[1:]) if b2-a>1]; rec('A11y','heading levels never skip downward (h1→h2→h3)',not jump,jump)

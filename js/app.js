@@ -136,7 +136,7 @@
   function bindBusiness() {
     var vals = { phoneDisplay: B.phoneDisplay, plusCode: B.plusCode, instagramHandle: B.instagramHandle };
     $$('[data-bind]').forEach(function (e) { var k = e.dataset.bind; if (vals[k] != null) e.textContent = vals[k]; });
-    var hrefs = { tel: 'tel:+' + waDigits(B.phoneInternational || B.whatsappNumber), wa: WA_OK ? 'https://wa.me/' + WA_NUMBER : '', maps: B.mapsUrl, instagram: B.instagramUrl, wolt: B.woltUrl, foodini: B.foodiniUrl };
+    var hrefs = { tel: 'tel:+' + waDigits(B.phoneInternational || B.whatsappNumber), wa: WA_OK ? 'https://wa.me/' + WA_NUMBER : '', maps: B.mapsUrl, directions: B.directionsUrl || B.mapsUrl, review: B.reviewUrl, instagram: B.instagramUrl, wolt: B.woltUrl, foodini: B.foodiniUrl };
     $$('[data-bind-href]').forEach(function (e) {
       var u = hrefs[e.dataset.bindHref];
       if (u) e.setAttribute('href', u); else e.hidden = true;
@@ -197,7 +197,7 @@
     catalogState = 'loading'; renderAll();
     if (menuScript) menuScript.remove(); try { delete window.HDH_MENU; } catch (e) { window.HDH_MENU = undefined; }
     var sc = document.createElement('script'), finished = false;
-    var ASSET_V = '202611290132';   // set by tools/bump-version.sh (cache busting)
+    var ASSET_V = '202611291155';   // set by tools/bump-version.sh (cache busting)
     sc.src = 'data/menu.js?v=' + (retryCount ? Date.now() : ASSET_V); menuScript = sc;
     function fail(why) { if (finished) return; finished = true; clearTimeout(timer); console.error('[menu] could not load catalog:', why); catalogState = 'error'; renderAll(); }
     var timer = setTimeout(function () { fail('timeout'); }, 10000);
@@ -740,12 +740,12 @@
   /* ---------- business information section (all values come from js/data.js) ---------- */
   var BZ = {
     sq: { call: 'Telefono', wa: 'Shkruaj në WhatsApp', phoneT: 'Telefon & WhatsApp', phoneP: 'Na telefono ose na shkruaj për pyetje, porosi dhe konfirmime.', emailT: 'Email',
-      whereT: 'Ku të gjejmë', near: 'Pranë', dirs: 'Merr udhëzimet', code: 'Kodi i hartës', hoursT: 'Orari i punës', hoursNone: 'Orari do të konfirmohet. Na telefono ose na shkruaj në WhatsApp për të ditur nëse jemi të hapur.',
+      whereT: 'Ku të gjejmë', near: 'Pranë', dirs: 'Merr udhëzimet', openMap: 'Hap në Google Maps', rate: 'Na vlerëso në Google', rateT: 'Na vlerëso & na ndiq', rateP: 'Të pëlqeu? Lërna një vlerësim në Google. Na ndihmon shumë!', code: 'Kodi i hartës', hoursT: 'Orari i punës', hoursNone: 'Orari do të konfirmohet. Na telefono ose na shkruaj në WhatsApp për të ditur nëse jemi të hapur.',
       catT: 'Çfarë ofrojmë', seeMenu: 'Shiko menunë', svcT: 'Si mund të porosisësh', svcWeb: 'Porosit nga kjo faqe: shto artikujt në shportë dhe dërgoje porosinë në WhatsApp.',
       pickup: 'Marrje në lokal', pickupP: 'Dërgo porosinë paraprakisht në WhatsApp dhe merre në lokal.', delivery: 'Dërgesë', fee: 'Tarifa e dërgesës', min: 'Porosia minimale', area: 'Zona e dërgesës',
       wolt: 'Porosit në Wolt', foodini: 'Porosit në Foodini', payT: 'Mënyrat e pagesës', onlineT: 'Në rrjete', ig: 'Instagram', new_tab: ' (hapet në skedë të re)', mapT: 'Harta e vendndodhjes', items: 'artikuj' },
     en: { call: 'Call', wa: 'Message on WhatsApp', phoneT: 'Phone & WhatsApp', phoneP: 'Call or message us with questions, orders and confirmations.', emailT: 'Email',
-      whereT: 'Where to find us', near: 'Near', dirs: 'Get directions', code: 'Map code', hoursT: 'Opening hours', hoursNone: 'Opening hours are being confirmed. Call or message us on WhatsApp to check whether we are open.',
+      whereT: 'Where to find us', near: 'Near', dirs: 'Get directions', openMap: 'Open in Google Maps', rate: 'Rate us on Google', rateT: 'Rate & follow us', rateP: 'Enjoyed it? Leave us a Google review. It helps us a lot!', code: 'Map code', hoursT: 'Opening hours', hoursNone: 'Opening hours are being confirmed. Call or message us on WhatsApp to check whether we are open.',
       catT: 'What we serve', seeMenu: 'See the menu', svcT: 'How to order', svcWeb: 'Order on this website: add items to your cart and send the order on WhatsApp.',
       pickup: 'Pickup', pickupP: 'Send your order ahead on WhatsApp and collect it at the pizzeria.', delivery: 'Delivery', fee: 'Delivery fee', min: 'Minimum order', area: 'Delivery area',
       wolt: 'Order on Wolt', foodini: 'Order on Foodini', payT: 'Payment methods', onlineT: 'Online', ig: 'Instagram', new_tab: ' (opens in a new tab)', mapT: 'Location map', items: 'items' }
@@ -759,7 +759,9 @@
     // quick actions (always visible, big touch targets)
     var q = '<a class="btn btn-primary btn-lg" href="' + esc(tel) + '"><span aria-hidden="true">☎</span> ' + esc(z.call) + ' ' + esc(B.phoneDisplay) + '</a>' +
       (wa ? '<a class="btn btn-wa btn-lg" href="' + esc(wa) + '"' + ext + '>' + esc(z.wa) + sr + '</a>' : '');
-    if (B.mapsUrl) q += '<a class="btn btn-outline btn-lg" href="' + esc(B.mapsUrl) + '"' + ext + '>' + esc(z.dirs) + sr + '</a>';
+    var dirs = B.directionsUrl || B.mapsUrl;
+    if (dirs) q += '<a class="btn btn-outline btn-lg" href="' + esc(dirs) + '"' + ext + '><span aria-hidden="true">📍</span> ' + esc(z.dirs) + sr + '</a>';
+    if (B.reviewUrl) q += '<a class="btn btn-outline btn-lg" href="' + esc(B.reviewUrl) + '"' + ext + '><span aria-hidden="true">★</span> ' + esc(z.rate) + sr + '</a>';
     $('#bizQuick').innerHTML = q;
     var c = [];
     // 1 contact
@@ -769,7 +771,7 @@
     var street = pick(B, 'streetAddress');
     c.push('<article class="card"><h3>' + esc(z.whereT) + '</h3><p><strong>' + esc(pick(B, 'city')) + '</strong></p>' + (street ? '<p>' + esc(street) + '</p>' : '') + '<p>' + esc(pick(B, 'landmarks')) + '</p>' +
       (B.plusCode ? '<p class="muted">' + esc(z.code) + ': ' + esc(B.plusCode) + '</p>' : '') +
-      (B.mapsUrl ? '<div class="actions"><a class="btn btn-outline btn-sm" href="' + esc(B.mapsUrl) + '"' + ext + '>' + esc(z.dirs) + sr + '</a></div>' : '') + '</article>');
+      ((dirs || B.mapsUrl) ? '<div class="actions">' + (dirs ? '<a class="btn btn-primary btn-sm" href="' + esc(dirs) + '"' + ext + '>' + esc(z.dirs) + sr + '</a>' : '') + (B.mapsUrl && B.mapsUrl !== dirs ? '<a class="btn btn-outline btn-sm" href="' + esc(B.mapsUrl) + '"' + ext + '>' + esc(z.openMap) + sr + '</a>' : '') + '</div>' : '') + '</article>');
     // 3 hours (never guessed)
     var hl = Array.isArray(B.hoursList) && B.hoursList.length ? B.hoursList : null, ht = pick(B, 'hours'), hh;
     if (hl) hh = '<dl class="hours">' + hl.map(function (r) { return '<dt>' + esc(pick(r, 'days')) + '</dt><dd>' + esc(r.time) + '</dd>'; }).join('') + '</dl>';
@@ -792,12 +794,14 @@
     }
     var pay = pick(B, 'payment'); if (pay) sv += '<li><strong>' + esc(z.payT) + ':</strong> ' + esc(pay) + '</li>';
     c.push('<article class="card"><h3>' + esc(z.svcT) + '</h3><ul class="svc-list">' + sv + '</ul>' + ((B.woltUrl || B.foodiniUrl) ? '<div class="actions">' + (B.woltUrl ? '<a class="btn btn-platform btn-wolt btn-sm" href="' + esc(B.woltUrl) + '"' + ext + '>' + esc(z.wolt) + sr + '</a>' : '') + (B.foodiniUrl ? '<a class="btn btn-platform btn-foodini btn-sm" href="' + esc(B.foodiniUrl) + '"' + ext + '>' + esc(z.foodini) + sr + '</a>' : '') + '</div>' : '') + '</article>');
-    // 6 social
-    if (B.instagramUrl) c.push('<article class="card"><h3>' + esc(z.onlineT) + '</h3><p>' + esc(B.instagramHandle || '') + '</p><div class="actions"><a class="btn btn-outline btn-sm" href="' + esc(B.instagramUrl) + '"' + ext + '>' + esc(z.ig) + sr + '</a></div></article>');
+    // 6 Google reviews + Instagram in one card
+    if (B.reviewUrl) c.push('<article class="card"><h3>' + esc(z.rateT) + '</h3><p class="stars" aria-hidden="true">★★★★★</p><p>' + esc(z.rateP) + '</p><div class="actions"><a class="btn btn-primary btn-sm" href="' + esc(B.reviewUrl) + '"' + ext + '>' + esc(z.rate) + sr + '</a>' +
+      (B.instagramUrl ? '<a class="btn btn-outline btn-sm" href="' + esc(B.instagramUrl) + '"' + ext + '>' + esc(z.ig) + ' ' + esc(B.instagramHandle || '') + sr + '</a>' : '') + '</div></article>');
+    else if (B.instagramUrl) c.push('<article class="card"><h3>' + esc(z.onlineT) + '</h3><p>' + esc(B.instagramHandle || '') + '</p><div class="actions"><a class="btn btn-outline btn-sm" href="' + esc(B.instagramUrl) + '"' + ext + '>' + esc(z.ig) + sr + '</a></div></article>');
     g.innerHTML = c.join('');
     // embedded map only if the owner supplied a verified embed URL
     var m = $('#bizMap');
-    m.innerHTML = B.mapEmbedUrl && /^https:\/\/www\.google\.com\/maps\/embed/.test(B.mapEmbedUrl) ? '<iframe class="biz-map" title="' + esc(z.mapT) + '" src="' + esc(B.mapEmbedUrl) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' : '';
+    m.innerHTML = B.mapEmbedUrl && (/^https:\/\/www\.google\.com\/maps\/embed\?/.test(B.mapEmbedUrl) || /^https:\/\/www\.google\.com\/maps\?.*output=embed/.test(B.mapEmbedUrl)) ? '<iframe class="biz-map" title="' + esc(z.mapT) + '" src="' + esc(B.mapEmbedUrl) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' : '';
   }
   /* privacy notice + erase saved details */
   var privDlg = $('#privDialog');
@@ -816,6 +820,15 @@
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) closeNav(); });
+  // "#top" is the sticky header, so the browser would not scroll for it: "Home" and the logo scroll to the top themselves.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#top"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); closeNav();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e2) {}
+    var h = document.querySelector('main h1, h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
   var navMap = [['top', 'top'], ['menu', 'menu'], ['si-funksionon', 'menu'], ['rreth-nesh', 'rreth-nesh'], ['kontakt', 'kontakt']], ticking = false;
   function markNav() {
     ticking = false; var cur = 'top', y = 140;

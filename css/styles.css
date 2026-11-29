@@ -245,7 +245,7 @@ legend{font-weight:800;margin-bottom:6px;padding:0}
 .contact .tagline-sm{font:italic 700 1.2rem/1.3 var(--serif);color:var(--tomato-dark);margin:4px 0 var(--s2)}
 .biz-intro{max-width:62ch;margin:0}
 .quick{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5)}
-.quick .btn{flex:1 1 220px;justify-content:center;min-height:54px}
+.quick .btn{flex:1 1 230px;justify-content:center;min-height:54px;white-space:nowrap}
 .contact .hours{display:grid;grid-template-columns:auto 1fr;gap:4px var(--s4);margin:0}
 .contact .hours dt{font-weight:700}.contact .hours dd{margin:0}
 .svc-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3)}
@@ -414,3 +414,6 @@ dialog::backdrop{background:rgba(20,16,12,.62)}
 /* Long prices (1.000 ALL and up) must never push the add button out of the card */
 .item-foot{flex-wrap:wrap;row-gap:8px}
 .item-foot .ctl{margin-left:auto}
+
+/* Google reviews card */
+.card .stars{color:#F4B400;font-size:1.5rem;letter-spacing:.15em;margin:0 0 var(--s2);line-height:1}

@@ -27,12 +27,15 @@
 <link rel="canonical" href="https://subcoresolutions-cloud.github.io/Ha-dhe-Hesht-Website/">
 <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="assets/logo.jpg">
-<link rel="stylesheet" href="css/styles.css?v=202611290132">
-<!-- Structured data: ONLY facts confirmed by public listings (name, city, country, phone, Instagram). No street address, hours, price range or geo until the owner verifies them. Keep in sync with js/data.js. -->
+<link rel="stylesheet" href="css/styles.css?v=202611291155">
+<!-- Structured data: ONLY confirmed facts (name, city, phone, Instagram, Google Maps location and hours set by the owner). Keep in sync with js/data.js. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Ha dhe Hesht",
 "servesCuisine":["Pizza","Sandwiches"],"telephone":"+355693812566",
 "address":{"@type":"PostalAddress","addressLocality":"Vlorë","addressCountry":"AL"},
+"geo":{"@type":"GeoCoordinates","latitude":40.4698534,"longitude":19.4855084},
+"hasMap":"https://www.google.com/maps/search/?api=1&query=Bar%20Pizzeri%20Ha%20dhe%20Hesht%2C%20Vlor%C3%AB&query_place_id=ChIJZwLfhjYzRRMRlbZfJTFnk1s",
+"openingHours":"Mo-Su 12:00-22:00",
 "sameAs":["https://www.instagram.com/hadhehesht/"],"url":"https://subcoresolutions-cloud.github.io/Ha-dhe-Hesht-Website/","image":"https://subcoresolutions-cloud.github.io/Ha-dhe-Hesht-Website/assets/logo.jpg"}
 </script>
 </head>
@@ -241,13 +244,15 @@
         <li><a data-bind-href="instagram" target="_blank" rel="noopener" href="#" data-bind="instagramHandle">@hadhehesht</a></li>
         <li><a data-bind-href="wolt" target="_blank" rel="noopener" href="#">Wolt</a></li>
         <li><a data-bind-href="foodini" target="_blank" rel="noopener" href="#">Foodini</a></li>
+        <li><a data-bind-href="directions" target="_blank" rel="noopener" href="#" data-en="Get directions">Merr udhëzimet</a></li>
+        <li><a data-bind-href="review" target="_blank" rel="noopener" href="#" data-en="Rate us on Google">Na vlerëso në Google</a></li>
         <li data-bind="city"></li>
       </ul>
     </div>
   </div>
   <div class="wrap foot-legal">
     <p>© <span id="year"></span> Ha dhe Hesht · <button type="button" class="link-btn" id="privOpen" data-en="Privacy notice">Njoftim privatësie</button></p>
-    <p data-en="Prices and menu may change. Delivery fee and area are confirmed on WhatsApp.">Menuja dhe çmimet mund të ndryshojnë. Tarifa dhe zona e dërgesës konfirmohen në WhatsApp.</p>
+    <p data-en="Prices and menu may change. Delivery costs 300 lek per order; the delivery area is confirmed on WhatsApp.">Menuja dhe çmimet mund të ndryshojnë. Dërgesa kushton 300 lekë për porosi; zona e dërgesës konfirmohet në WhatsApp.</p>
   </div>
 </footer>
 
@@ -271,6 +276,7 @@
   <p data-en="So you do not have to retype them, your cart and the details you entered are kept in this browser only (local storage). They are not sent anywhere by this website. You can erase them at any time with the button below.">Që mos t’i shkruash sërish, shporta dhe të dhënat që plotësove ruhen vetëm në këtë shfletues (ruajtja lokale). Kjo faqe nuk i dërgon askund. Mund t’i fshish në çdo kohë me butonin më poshtë.</p>
   <h3 data-en="Payments">Pagesat</h3>
   <p data-en="This website never asks for card or bank details.">Kjo faqe nuk kërkon kurrë të dhëna karte apo banke.</p>
+  <p data-en="The map in the Contact section is shown by Google Maps, and the Directions and “Rate us” buttons open Google. Google handles that under its own privacy policy.">Harta te seksioni Kontakt shfaqet nga Google Maps, ndërsa butonat e udhëzimeve dhe të vlerësimit hapin Google. Google i trajton këto sipas politikës së vet të privatësisë.</p>
   <h3 data-en="Questions">Pyetje</h3>
   <p data-en="To ask about or delete your order data held by the pizzeria, call or message the number in the Contact section.">Për të pyetur ose kërkuar fshirjen e të dhënave të porosisë që ka pizzeria, telefono ose shkruaj në numrin te seksioni Kontakt.</p>
   <div class="modal-actions">
@@ -310,8 +316,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=202611290132"></script>
-<script src="js/art.js?v=202611290132"></script>
-<script src="js/app.js?v=202611290132"></script>
+<script src="js/data.js?v=202611291155"></script>
+<script src="js/art.js?v=202611291155"></script>
+<script src="js/app.js?v=202611291155"></script>
 </body>
 </html>

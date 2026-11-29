@@ -16,7 +16,12 @@ window.HDH = {
     landmarks_sq: "Pranë kryqëzimit të Omonias, ngjitur me Diambe Market, te këndi i shkollës private Internacional.",
     landmarks_en: "Near the Omonia intersection, next to Diambe Market, at the corner by the private International school.",
     plusCode: "FF9P+W6 Vlorë",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=FF9P%2BW6%20Vlor%C3%AB",
+    // Google Business profile "Bar Pizzeri Ha dhe Hesht" (same phone; its coordinates match the plus code). Checked 29 Nov 2026.
+    googlePlaceId: "ChIJZwLfhjYzRRMRlbZfJTFnk1s",
+    geo: { lat: 40.4698534, lng: 19.4855084 },
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bar%20Pizzeri%20Ha%20dhe%20Hesht%2C%20Vlor%C3%AB&query_place_id=ChIJZwLfhjYzRRMRlbZfJTFnk1s",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Bar%20Pizzeri%20Ha%20dhe%20Hesht%2C%20Vlor%C3%AB&destination_place_id=ChIJZwLfhjYzRRMRlbZfJTFnk1s",
+    reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJZwLfhjYzRRMRlbZfJTFnk1s",
     instagramUrl: "https://www.instagram.com/hadhehesht/",
     instagramHandle: "@hadhehesht",
     woltUrl: "https://wolt.com/sq/alb/vlora/restaurant/pizzeria-ha-dhe-hesht",      // verified 27 Nov 2026
@@ -31,8 +36,8 @@ window.HDH = {
     // Optional exact street address (only once the owner confirms it).
     streetAddress_sq: null,
     streetAddress_en: null,
-    // Embedded map: paste a Google Maps "Embed a map" URL (https://www.google.com/maps/embed?pb=…) ONLY once the location is verified. null = no embed, just the directions button.
-    mapEmbedUrl: null,
+    // Embedded map: a Google Maps embed URL (https://www.google.com/maps/embed?pb=… or https://www.google.com/maps?…&output=embed). null = no map, just the buttons.
+    mapEmbedUrl: "https://www.google.com/maps?q=Bar+Pizzeri+Ha+dhe+Hesht,+Vlor%C3%AB&ll=40.4698534,19.4855084&z=17&output=embed",
     // Payment methods: leave null until confirmed (nothing is shown).
     payment_sq: null,
     payment_en: null,

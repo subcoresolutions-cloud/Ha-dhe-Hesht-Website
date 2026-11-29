@@ -79,8 +79,8 @@ with sync_playwright() as pw:
     bad=[l for l in links if l[0] in ('#','') ]; check('no placeholder href="#" links left', not bad, bad)
     anch=[l[0] for l in links if l[0].startswith('#') and len(l[0])>1]; missing=[a for a in anch if not pg.evaluate(f'!!document.getElementById("{a[1:]}")')]; check('every #anchor link has a target', not missing, missing)
     ext=sorted(set(l[0] for l in links if l[0].startswith('http'))); print('  external links:',ext)
-    allowed=lambda u: u.startswith('https://wa.me/355693812566') or u.startswith('https://www.instagram.com/hadhehesht') or u.startswith('https://wolt.com/') or u=='https://foodini.al/res/pizzeria_ha_dhe_hesht' or u.startswith('https://www.google.com/maps/')
-    check('external links limited to WhatsApp (correct number), Instagram, Wolt, Foodini, Maps', all(allowed(u) for u in ext), ext)
+    allowed=lambda u: u.startswith('https://wa.me/355693812566') or u.startswith('https://www.instagram.com/hadhehesht') or u.startswith('https://wolt.com/') or u=='https://foodini.al/res/pizzeria_ha_dhe_hesht' or u.startswith('https://www.google.com/maps/') or u=='https://search.google.com/local/writereview?placeid=ChIJZwLfhjYzRRMRlbZfJTFnk1s'
+    check('external links limited to WhatsApp (correct number), Instagram, Wolt, Foodini, Google Maps, Google review', all(allowed(u) for u in ext), ext)
     check('tel links use the business number', set(l[0] for l in links if l[0].startswith('tel:'))=={'tel:+355693812566'}, [l[0] for l in links if l[0].startswith('tel:')])
     check('every external link opens safely (rel=noopener)', pg.evaluate('[...document.querySelectorAll("a[target=_blank]")].every(a=>/noopener/.test(a.rel))'))
     # nav links scroll to their sections

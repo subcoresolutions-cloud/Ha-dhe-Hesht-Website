@@ -57,3 +57,9 @@ Drink photos added 28 Nov: Ivi Limon, Lemon Soda, Orange Soda, Pepsi, Red Bull, 
 - Soft drinks: the pizzeria's own product photos from its Wolt page (saved by the owner), for all 19 drinks Wolt lists. Lipton Lemon is not on Wolt and still has no photo.
 - Mix & sallata (8 items): the owner's platter photo.
 - Smoothies: free photos from Unsplash (Unsplash License), picked by flavour colour: unsplash.com/photos/kxW731QLajM, KlVIYmGVRQ8, pPhN8HFzkDE, 3OV0ft7mG_o, JfWhrxbmF-U, O39Vx5yPaD4. They show a typical smoothie of that flavour, not the pizzeria's own.
+- Fruit juices (8 items): one standard photo for all of them, Unsplash (Unsplash License): unsplash.com/photos/i8JfQDc4Ha8.
+
+## Google Maps & reviews (29 Nov 2026)
+- Google Business profile used: "Bar Pizzeri Ha dhe Hesht" (place ChIJZwLfhjYzRRMRlbZfJTFnk1s), same phone 069 381 2566, at the plus code FF9P+W6.
+- Site buttons: Get directions (Google Maps route), Open in Google Maps, Rate us on Google (opens the Google review form). Map embedded in the Contact section.
+- The Google profile still shows hours 8:00-23:00 (varies by day); the website shows the owner's 12:00-22:00. Update the hours in Google Business Profile so both match.
